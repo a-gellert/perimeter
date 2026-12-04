@@ -1,0 +1,112 @@
+[
+  {
+    "source": "bear",
+    "name": "Bear",
+    "fbx": "wild_bear.fbx",
+    "tris": 1098,
+    "size": [
+      1.08,
+      2.1,
+      1.25
+    ]
+  },
+  {
+    "source": "boar",
+    "name": "Boar",
+    "fbx": "wild_boar.fbx",
+    "tris": 1290,
+    "size": [
+      0.45,
+      1.27,
+      0.69
+    ]
+  },
+  {
+    "source": "deer_1",
+    "name": "Deer",
+    "fbx": "wild_deer_1.fbx",
+    "tris": 1824,
+    "size": [
+      0.54,
+      1.39,
+      1.47
+    ]
+  },
+  {
+    "source": "deer_2",
+    "name": "Doe",
+    "fbx": "wild_deer_2.fbx",
+    "tris": 1534,
+    "size": [
+      0.39,
+      1.17,
+      1.12
+    ]
+  },
+  {
+    "source": "fox",
+    "name": "Fox",
+    "fbx": "wild_fox.fbx",
+    "tris": 1114,
+    "size": [
+      0.29,
+      1.5,
+      0.61
+    ]
+  },
+  {
+    "source": "hedgehog",
+    "name": "Hedgehog",
+    "fbx": "wild_hedgehog.fbx",
+    "tris": 812,
+    "size": [
+      0.18,
+      0.27,
+      0.16
+    ]
+  },
+  {
+    "source": "owl",
+    "name": "Owl",
+    "fbx": "wild_owl.fbx",
+    "tris": 2896,
+    "size": [
+      1.85,
+      0.62,
+      0.7
+    ]
+  },
+  {
+    "source": "rabbit",
+    "name": "Rabbit",
+    "fbx": "wild_rabbit.fbx",
+    "tris": 1758,
+    "size": [
+      0.28,
+      0.75,
+      0.66
+    ]
+  },
+  {
+    "source": "squirrel",
+    "name": "Squirrel",
+    "fbx": "wild_squirrel.fbx",
+    "tris": 1238,
+    "size": [
+      0.16,
+      0.74,
+      0.18
+    ]
+  },
+  {
+    "source": "wolf",
+    "name": "Wolf",
+    "fbx": "wild_wolf.fbx",
+    "tris": 1148,
+    "size": [
+      0.42,
+      1.45,
+      1.08
+    ]
+  }
+]

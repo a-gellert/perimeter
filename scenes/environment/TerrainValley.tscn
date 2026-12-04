@@ -1,8 +1,0 @@
-[gd_scene load_steps=2 format=3]
-
-[ext_resource type="Script" path="res://scripts/environment/terrain_generator.gd" id="1_gen"]
-
-[node name="TerrainValley" type="Node3D"]
-script = ExtResource("1_gen")
-map_size = 1000.0
-grid_subdivisions = 100

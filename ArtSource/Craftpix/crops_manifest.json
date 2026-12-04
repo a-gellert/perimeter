@@ -1,0 +1,266 @@
+[
+  {
+    "source": "artichoke",
+    "name": "SM_Crop_Artichoke",
+    "tris": 1216,
+    "size": [
+      0.46,
+      0.47,
+      1.37
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_Artichoke.fbx"
+  },
+  {
+    "source": "beet",
+    "name": "SM_Crop_Beet",
+    "tris": 544,
+    "size": [
+      0.37,
+      0.38,
+      0.51
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_Beet.fbx"
+  },
+  {
+    "source": "brokoly",
+    "name": "SM_Crop_Broccoli",
+    "tris": 502,
+    "size": [
+      0.95,
+      0.88,
+      0.77
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_Broccoli.fbx"
+  },
+  {
+    "source": "cabbage",
+    "name": "SM_Crop_Cabbage",
+    "tris": 634,
+    "size": [
+      0.87,
+      0.82,
+      0.48
+    ],
+    "spores": 3,
+    "fbx": "SM_Crop_Cabbage.fbx"
+  },
+  {
+    "source": "carrot",
+    "name": "SM_Crop_Carrot",
+    "tris": 256,
+    "size": [
+      0.44,
+      0.39,
+      0.48
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_Carrot.fbx"
+  },
+  {
+    "source": "corn",
+    "name": "SM_Crop_Corn",
+    "tris": 976,
+    "size": [
+      0.75,
+      0.84,
+      1.82
+    ],
+    "spores": 3,
+    "fbx": "SM_Crop_Corn.fbx"
+  },
+  {
+    "source": "corn2",
+    "name": "SM_Crop_CornTall",
+    "tris": 813,
+    "size": [
+      0.86,
+      0.78,
+      1.77
+    ],
+    "spores": 2,
+    "fbx": "SM_Crop_CornTall.fbx"
+  },
+  {
+    "source": "cucumber",
+    "name": "SM_Crop_Cucumber",
+    "tris": 773,
+    "size": [
+      0.52,
+      0.46,
+      1.24
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_Cucumber.fbx"
+  },
+  {
+    "source": "eggplant",
+    "name": "SM_Crop_Eggplant",
+    "tris": 974,
+    "size": [
+      1.06,
+      1.37,
+      0.41
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_Eggplant.fbx"
+  },
+  {
+    "source": "garlic",
+    "name": "SM_Crop_Garlic",
+    "tris": 224,
+    "size": [
+      0.28,
+      0.19,
+      0.36
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_Garlic.fbx"
+  },
+  {
+    "source": "grap",
+    "name": "SM_Crop_Grapes",
+    "tris": 1127,
+    "size": [
+      0.69,
+      0.63,
+      1.84
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_Grapes.fbx"
+  },
+  {
+    "source": "grap2",
+    "name": "SM_Crop_GrapesTrellis",
+    "tris": 2106,
+    "size": [
+      0.73,
+      0.52,
+      2.18
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_GrapesTrellis.fbx"
+  },
+  {
+    "source": "onion",
+    "name": "SM_Crop_Onion",
+    "tris": 228,
+    "size": [
+      0.36,
+      0.33,
+      0.41
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_Onion.fbx"
+  },
+  {
+    "source": "pepper",
+    "name": "SM_Crop_Pepper",
+    "tris": 854,
+    "size": [
+      0.47,
+      0.38,
+      0.87
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_Pepper.fbx"
+  },
+  {
+    "source": "poppy",
+    "name": "SM_Crop_Poppy",
+    "tris": 993,
+    "size": [
+      0.43,
+      0.31,
+      0.73
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_Poppy.fbx"
+  },
+  {
+    "source": "potato",
+    "name": "SM_Crop_Potato",
+    "tris": 1038,
+    "size": [
+      0.48,
+      0.44,
+      0.94
+    ],
+    "spores": 2,
+    "fbx": "SM_Crop_Potato.fbx"
+  },
+  {
+    "source": "pumpkin",
+    "name": "SM_Crop_Pumpkin",
+    "tris": 1360,
+    "size": [
+      1.86,
+      2.38,
+      0.83
+    ],
+    "spores": 3,
+    "fbx": "SM_Crop_Pumpkin.fbx"
+  },
+  {
+    "source": "sunflowe_broken",
+    "name": "SM_Crop_SunflowerBroken",
+    "tris": 916,
+    "size": [
+      0.95,
+      0.44,
+      1.43
+    ],
+    "spores": 3,
+    "fbx": "SM_Crop_SunflowerBroken.fbx"
+  },
+  {
+    "source": "sunflower",
+    "name": "SM_Crop_Sunflower",
+    "tris": 688,
+    "size": [
+      0.4,
+      1.1,
+      1.54
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_Sunflower.fbx"
+  },
+  {
+    "source": "tomato",
+    "name": "SM_Crop_Tomato",
+    "tris": 660,
+    "size": [
+      0.6,
+      0.43,
+      0.92
+    ],
+    "spores": 2,
+    "fbx": "SM_Crop_Tomato.fbx"
+  },
+  {
+    "source": "wheat1",
+    "name": "SM_Crop_Wheat",
+    "tris": 1070,
+    "size": [
+      0.84,
+      0.87,
+      1.22
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_Wheat.fbx"
+  },
+  {
+    "source": "wheat2",
+    "name": "SM_Crop_WheatShort",
+    "tris": 764,
+    "size": [
+      0.75,
+      0.65,
+      0.88
+    ],
+    "spores": 0,
+    "fbx": "SM_Crop_WheatShort.fbx"
+  }
+]
