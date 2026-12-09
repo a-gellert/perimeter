@@ -18,6 +18,8 @@ namespace Perimeter.Player
         [SerializeField] private Transform arrowVisual;
         [SerializeField] private LineRenderer bowString;
         [SerializeField] private Transform nockTransform;
+        [SerializeField] private SkinnedMeshRenderer limbs;
+        [SerializeField] private Vector3 arrowAlignment = new Vector3(90f, 0f, 0f);
 
         [Header("Pose")]
         [SerializeField] private Vector3 restLocalPosition = new Vector3(0.14f, 0.22f, 0.16f);
@@ -38,11 +40,14 @@ namespace Perimeter.Player
         [SerializeField] private float bowHalfHeight = 0.342f;
         [SerializeField] private float stringTipZ = -0.114f;
         [SerializeField] private float stringPull = 0.144f;
+        [SerializeField] private float limbTipTravel;
+        [SerializeField] private float limbHeightTravel;
 
         private Camera playerCamera;
         private float draw;
         private bool isDrawing;
-        private bool hasArrowCached = true;
+        private float releaseTime;
+        private float releasedDraw;
         private float lastShotTime = -10f;
 
         public bool IsDrawing => isDrawing;
@@ -64,10 +69,10 @@ namespace Perimeter.Player
 
             if (bowString != null)
             {
-                bowString.useWorldSpace = true;
+                bowString.useWorldSpace = false;
                 bowString.positionCount = 3;
-                bowString.startWidth = 0.008f;
-                bowString.endWidth = 0.008f;
+                bowString.startWidth = 0.0045f;
+                bowString.endWidth = 0.0045f;
             }
 
             if (arrowVisual != null) arrowVisual.gameObject.SetActive(false);
@@ -77,6 +82,7 @@ namespace Perimeter.Player
         {
             draw = 0f;
             isDrawing = false;
+            releaseTime = 0f;
             ApplyPose(0f);
         }
 
@@ -91,6 +97,7 @@ namespace Perimeter.Player
         {
             isDrawing = false;
             draw = 0f;
+            releaseTime = 0f;
             if (playerCamera == null) playerCamera = Camera.main;
             if (playerCamera != null) playerCamera.fieldOfView = defaultFov;
             if (arrowVisual != null) arrowVisual.gameObject.SetActive(false);
@@ -102,19 +109,12 @@ namespace Perimeter.Player
             if (playerCamera == null) playerCamera = Camera.main;
 
             if (isDrawing)
-            {
                 draw = Mathf.Clamp01(draw + Time.deltaTime / Mathf.Max(0.05f, drawDuration));
-                if (EconomyManager.Instance != null && EconomyManager.Instance.GetResourceCount(ResourceType.Arrow) <= 0)
-                {
-                    // No arrow nocked: still allow the visual draw, but release is a dry click.
-                }
-            }
             else if (draw > 0f)
-            {
                 draw = Mathf.MoveTowards(draw, 0f, Time.deltaTime * 5.0f);
-            }
 
             ApplyPose(draw);
+            releaseTime = Mathf.Max(0f, releaseTime - Time.deltaTime);
 
             if (playerCamera != null)
             {
@@ -135,7 +135,7 @@ namespace Perimeter.Player
 
             isDrawing = true;
             draw = 0f;
-            hasArrowCached = true;
+            releaseTime = 0f;
 
             if (arrowVisual != null) arrowVisual.gameObject.SetActive(true);
             if (bowString != null) bowString.enabled = true;
@@ -152,16 +152,11 @@ namespace Perimeter.Player
 
             if (arrowVisual != null) arrowVisual.gameObject.SetActive(false);
 
-            if (power < 0.14f)
-            {
-                draw = 0f;
-                return;
-            }
+            if (power < 0.14f) return;
 
             if (EconomyManager.Instance != null && !EconomyManager.Instance.ConsumeResource(ResourceType.Arrow, 1))
             {
                 AudioManager.Instance?.PlaySFX2D("bow_empty", 0.5f);
-                draw = 0f;
                 return;
             }
 
@@ -171,6 +166,8 @@ namespace Perimeter.Player
 
             AudioManager.Instance?.PlaySFX3D("bow_release", transform.position, 0.85f, 30.0f);
             GameEvents.TriggerNoiseEmitted(transform.position, noiseRadius);
+            releasedDraw = VisualDraw(power);
+            releaseTime = 0.16f;
             draw = 0f;
         }
 
@@ -178,7 +175,6 @@ namespace Perimeter.Player
         {
             if (!isDrawing) return;
             isDrawing = false;
-            draw = 0f;
             if (arrowVisual != null) arrowVisual.gameObject.SetActive(false);
         }
 
@@ -190,6 +186,7 @@ namespace Perimeter.Player
                              + playerCamera.transform.forward * 0.65f
                              + playerCamera.transform.right * 0.07f
                              - playerCamera.transform.up * 0.05f;
+            origin = StickProjectile.UnobstructedOrigin(playerCamera.transform.position, origin);
 
             Vector3 direction = playerCamera.transform.forward;
             float spread = Mathf.Lerp(0.030f, 0.002f, power);
@@ -210,9 +207,7 @@ namespace Perimeter.Player
         {
             if (weaponModel == null) return;
 
-            // The visual draw ramps in with a little resistance and settles
-            // softly at full draw, while the gameplay power stays linear.
-            float visualDraw = Mathf.SmoothStep(0f, 1f, drawAmount);
+            float visualDraw = VisualDraw(drawAmount);
             Vector3 pos = Vector3.Lerp(restLocalPosition, drawLocalPosition, visualDraw);
             Quaternion rot = Quaternion.Slerp(Quaternion.Euler(restLocalEuler), Quaternion.Euler(drawLocalEuler), visualDraw);
 
@@ -222,37 +217,35 @@ namespace Perimeter.Player
             weaponModel.localPosition = pos + new Vector3(breath + drawTremor, breath * 0.5f, 0f);
             weaponModel.localRotation = rot;
 
-            UpdateString(drawAmount);
-            UpdateNockedArrow(drawAmount);
+            float elapsed = 0.16f - releaseTime;
+            float bounce = releaseTime > 0f
+                ? releasedDraw * Mathf.Exp(-elapsed * 33f) * Mathf.Cos(elapsed * 64f) : 0f;
+            UpdateString(visualDraw + bounce);
         }
+
+        private static float VisualDraw(float amount) => 1f - Mathf.Pow(1f - amount, 1.5f);
 
         private void UpdateString(float drawAmount)
         {
-            if (bowString == null) return;
+            float halfHeight = bowHalfHeight - limbHeightTravel * drawAmount;
+            float tipZ = stringTipZ - limbTipTravel * drawAmount;
+            var localNock = new Vector3(0f, 0f, stringTipZ - stringPull * drawAmount);
+            if (limbs != null) limbs.SetBlendShapeWeight(0, drawAmount * 100f);
 
-            // The string is real geometry (not baked into the bow mesh), so
-            // keep it visible even in the idle pose.
-            bowString.enabled = true;
-
-            Vector3 top = transform.TransformPoint(new Vector3(0f, bowHalfHeight, stringTipZ));
-            Vector3 bottom = transform.TransformPoint(new Vector3(0f, -bowHalfHeight, stringTipZ));
-            Vector3 nock = transform.TransformPoint(new Vector3(0f, 0f, stringTipZ - stringPull * drawAmount));
-
-            bowString.SetPosition(0, top);
-            bowString.SetPosition(1, nock);
-            bowString.SetPosition(2, bottom);
-        }
-
-        private void UpdateNockedArrow(float drawAmount)
-        {
+            if (bowString != null)
+            {
+                bowString.enabled = true;
+                Matrix4x4 modelToLine = bowString.transform.worldToLocalMatrix * weaponModel.localToWorldMatrix;
+                bowString.SetPosition(0, modelToLine.MultiplyPoint3x4(new Vector3(0f, halfHeight, tipZ)));
+                bowString.SetPosition(1, modelToLine.MultiplyPoint3x4(localNock));
+                bowString.SetPosition(2, modelToLine.MultiplyPoint3x4(new Vector3(0f, -halfHeight, tipZ)));
+            }
+            if (nockTransform != null) nockTransform.position = weaponModel.TransformPoint(localNock);
             if (arrowVisual == null) return;
-
-            bool visible = isDrawing && hasArrowCached;
-            if (arrowVisual.gameObject.activeSelf != visible) arrowVisual.gameObject.SetActive(visible);
-            if (!visible) return;
-
-            arrowVisual.localPosition = new Vector3(0f, 0f, stringTipZ + 0.02f - stringPull * drawAmount);
-            arrowVisual.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            if (arrowVisual.gameObject.activeSelf != isDrawing) arrowVisual.gameObject.SetActive(isDrawing);
+            if (!isDrawing) return;
+            arrowVisual.position = nockTransform != null ? nockTransform.position : weaponModel.TransformPoint(localNock);
+            arrowVisual.rotation = weaponModel.rotation * Quaternion.Euler(arrowAlignment);
         }
     }
 }

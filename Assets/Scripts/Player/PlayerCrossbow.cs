@@ -35,6 +35,9 @@ namespace Perimeter.Player
         [SerializeField] private float limbHalfSpan = 0.485f;
         [SerializeField] private float stringFrontZ = 0.48f;
         [SerializeField] private float stringLoadedZ = 0.01f;
+        [SerializeField] private float stringHeight = 0.02f;
+        [SerializeField] private Vector3 boltLocalPosition = new Vector3(0f, 0.10f, 0.02f);
+        [SerializeField] private Vector3 boltLocalEuler = new Vector3(90f, 0f, 0f);
 
         [Header("Ammo")]
         [SerializeField] private bool startLoaded = true;
@@ -68,7 +71,7 @@ namespace Perimeter.Player
 
             if (bowString != null)
             {
-                bowString.useWorldSpace = true;
+                bowString.useWorldSpace = false;
                 bowString.positionCount = 3;
                 bowString.startWidth = 0.009f;
                 bowString.endWidth = 0.009f;
@@ -154,6 +157,7 @@ namespace Perimeter.Player
                                  + playerCamera.transform.forward * 0.75f
                                  + playerCamera.transform.right * 0.06f
                                  - playerCamera.transform.up * 0.08f;
+                origin = StickProjectile.UnobstructedOrigin(playerCamera.transform.position, origin);
                 Vector3 direction = playerCamera.transform.forward;
                 direction += playerCamera.transform.right * Random.Range(-0.0025f, 0.0025f);
                 direction += playerCamera.transform.up * Random.Range(-0.0025f, 0.0025f);
@@ -252,9 +256,10 @@ namespace Perimeter.Player
             if (bowString == null) return;
 
             bowString.enabled = true;
-            Vector3 left = transform.TransformPoint(new Vector3(-limbHalfSpan, 0.02f, stringFrontZ));
-            Vector3 right = transform.TransformPoint(new Vector3(limbHalfSpan, 0.02f, stringFrontZ));
-            Vector3 nock = transform.TransformPoint(new Vector3(0f, 0.02f, reloadNock));
+            Matrix4x4 modelToLine = bowString.transform.worldToLocalMatrix * transform.localToWorldMatrix;
+            Vector3 left = modelToLine.MultiplyPoint3x4(new Vector3(-limbHalfSpan, stringHeight, stringFrontZ));
+            Vector3 right = modelToLine.MultiplyPoint3x4(new Vector3(limbHalfSpan, stringHeight, stringFrontZ));
+            Vector3 nock = modelToLine.MultiplyPoint3x4(new Vector3(0f, stringHeight, reloadNock));
 
             bowString.SetPosition(0, left);
             bowString.SetPosition(1, nock);
@@ -265,8 +270,8 @@ namespace Perimeter.Player
         {
             if (boltVisual == null) return;
             boltVisual.gameObject.SetActive(isLoaded);
-            boltVisual.localPosition = new Vector3(0f, 0.10f, 0.02f);
-            boltVisual.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            boltVisual.localPosition = boltLocalPosition;
+            boltVisual.localRotation = Quaternion.Euler(boltLocalEuler);
         }
     }
 }

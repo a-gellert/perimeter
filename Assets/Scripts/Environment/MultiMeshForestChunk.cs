@@ -457,8 +457,18 @@ namespace Perimeter.Environment
             DrawInstanced(lodConfig.nearPineMesh, lodConfig.nearPineMaterial, lodConfig.nearFoliageMaterial, nearPineMatrices, lastPineNearCount, castMode);
             DrawInstanced(lodConfig.nearSpruceMesh, lodConfig.nearSpruceMaterial, lodConfig.nearFoliageMaterial, nearSpruceMatrices, lastSpruceNearCount, castMode);
             DrawInstanced(lodConfig.nearExtraMesh, lodConfig.nearExtraMaterial, null, nearExtraMatrices, lastExtraNearCount, ShadowCastingMode.Off);
-            DrawInstanced(lodConfig.farPineMesh, lodConfig.farPineMaterial, lodConfig.farFoliageMaterial, farPineMatrices, lastPineFarCount, ShadowCastingMode.Off);
-            DrawInstanced(lodConfig.farSpruceMesh, lodConfig.farSpruceMaterial, lodConfig.farFoliageMaterial, farSpruceMatrices, lastSpruceFarCount, ShadowCastingMode.Off);
+
+            if (Application.isPlaying)
+            {
+                // Batch far LODs globally in MultiMeshForestManager.LateUpdate.
+                MultiMeshForestFarBatch.Submit(lodConfig.farPineMesh, lodConfig.farPineMaterial, lodConfig.farFoliageMaterial, farPineMatrices, lastPineFarCount);
+                MultiMeshForestFarBatch.Submit(lodConfig.farSpruceMesh, lodConfig.farSpruceMaterial, lodConfig.farFoliageMaterial, farSpruceMatrices, lastSpruceFarCount);
+            }
+            else
+            {
+                DrawInstanced(lodConfig.farPineMesh, lodConfig.farPineMaterial, lodConfig.farFoliageMaterial, farPineMatrices, lastPineFarCount, ShadowCastingMode.Off);
+                DrawInstanced(lodConfig.farSpruceMesh, lodConfig.farSpruceMaterial, lodConfig.farFoliageMaterial, farSpruceMatrices, lastSpruceFarCount, ShadowCastingMode.Off);
+            }
         }
 
         private static Matrix4x4 ScaleMatrix(Matrix4x4 matrix, float scale)

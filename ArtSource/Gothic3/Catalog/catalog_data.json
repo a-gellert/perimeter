@@ -1,0 +1,1855 @@
+[
+  {
+    "name": "G3_Arrow_Fire_01",
+    "category": "arrows",
+    "faces": 107,
+    "verts": 99,
+    "dims": [
+      0.1,
+      1.07,
+      0.11
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Iron_Rusty",
+      "G3_ENV_FeatherDark",
+      "G3_ENV_FeatherLight",
+      "G3_ENV_Ember"
+    ],
+    "thumb": "thumbs/G3_Arrow_Fire_01.webp",
+    "image": "thumbs/G3_Arrow_Fire_01.webp"
+  },
+  {
+    "name": "G3_Arrow_Hunting_01",
+    "category": "arrows",
+    "faces": 27,
+    "verts": 57,
+    "dims": [
+      0.1,
+      1.04,
+      0.11
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Iron_Rusty",
+      "G3_ENV_FeatherDark",
+      "G3_ENV_FeatherLight",
+      "G3_ENV_Ember"
+    ],
+    "thumb": "thumbs/G3_Arrow_Hunting_01.webp",
+    "image": "thumbs/G3_Arrow_Hunting_01.webp"
+  },
+  {
+    "name": "G3_Arrow_War_01",
+    "category": "arrows",
+    "faces": 25,
+    "verts": 69,
+    "dims": [
+      0.1,
+      1.18,
+      0.11
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Iron_Rusty",
+      "G3_ENV_FeatherDark",
+      "G3_ENV_FeatherLight",
+      "G3_ENV_Ember"
+    ],
+    "thumb": "thumbs/G3_Arrow_War_01.webp",
+    "image": "thumbs/G3_Arrow_War_01.webp"
+  },
+  {
+    "name": "G3_Boulder_Large_01",
+    "category": "rocks",
+    "faces": 480,
+    "verts": 246,
+    "dims": [
+      6.6,
+      6.23,
+      3.79
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Boulder_Large_01.webp",
+    "image": "thumbs/G3_Boulder_Large_01.webp"
+  },
+  {
+    "name": "G3_Boulder_Medium_01",
+    "category": "rocks",
+    "faces": 400,
+    "verts": 204,
+    "dims": [
+      3.26,
+      3.23,
+      2.06
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Boulder_Medium_01.webp",
+    "image": "thumbs/G3_Boulder_Medium_01.webp"
+  },
+  {
+    "name": "G3_Build_Bed_01",
+    "category": "buildings",
+    "faces": 96,
+    "verts": 128,
+    "dims": [
+      1.25,
+      2.05,
+      1.24
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_ENV_Canvas",
+      "G3_Leather_Rope"
+    ],
+    "thumb": "thumbs/G3_Build_Bed_01.webp",
+    "image": "thumbs/G3_Build_Bed_01.webp"
+  },
+  {
+    "name": "G3_Build_Door_01",
+    "category": "buildings",
+    "faces": 126,
+    "verts": 160,
+    "dims": [
+      1.5,
+      0.52,
+      2.34
+    ],
+    "materials": [
+      "G3_Wood_Planks",
+      "G3_Wood_Dark",
+      "G3_Iron_Rusty",
+      "G3_Stone"
+    ],
+    "thumb": "thumbs/G3_Build_Door_01.webp",
+    "image": "thumbs/G3_Build_Door_01.webp"
+  },
+  {
+    "name": "G3_Build_Fireplace_01",
+    "category": "buildings",
+    "faces": 230,
+    "verts": 252,
+    "dims": [
+      2.59,
+      1.45,
+      3.23
+    ],
+    "materials": [
+      "G3_Stone",
+      "G3_ENV_CaveDark",
+      "G3_ENV_Ember",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Build_Fireplace_01.webp",
+    "image": "thumbs/G3_Build_Fireplace_01.webp"
+  },
+  {
+    "name": "G3_Build_Hut_01",
+    "category": "buildings",
+    "faces": 884,
+    "verts": 1104,
+    "dims": [
+      5.77,
+      4.71,
+      4.94
+    ],
+    "materials": [
+      "G3_ENV_Plaster",
+      "G3_Wood_Dark",
+      "G3_Stone",
+      "G3_ENV_Moss",
+      "G3_Thatch",
+      "G3_ENV_WindowDark"
+    ],
+    "thumb": "thumbs/G3_Build_Hut_01.webp",
+    "image": "thumbs/G3_Build_Hut_01.webp"
+  },
+  {
+    "name": "G3_Build_Interior_Room_01",
+    "category": "buildings",
+    "faces": 856,
+    "verts": 1156,
+    "dims": [
+      5.9,
+      4.43,
+      3.22
+    ],
+    "materials": [
+      "G3_Stone",
+      "G3_Wood_Dark",
+      "G3_ENV_Plaster",
+      "G3_Wood_Planks",
+      "G3_ENV_Canvas",
+      "G3_ENV_WindowDark",
+      "G3_Iron_Rusty",
+      "G3_ENV_Ember",
+      "G3_Leather_Rope",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Build_Interior_Room_01.webp",
+    "image": "thumbs/G3_Build_Interior_Room_01.webp"
+  },
+  {
+    "name": "G3_Build_Interior_Wall_01",
+    "category": "buildings",
+    "faces": 246,
+    "verts": 320,
+    "dims": [
+      3.8,
+      1.14,
+      2.71
+    ],
+    "materials": [
+      "G3_ENV_Plaster",
+      "G3_Wood_Dark",
+      "G3_Iron_Rusty",
+      "G3_Stone"
+    ],
+    "thumb": "thumbs/G3_Build_Interior_Wall_01.webp",
+    "image": "thumbs/G3_Build_Interior_Wall_01.webp"
+  },
+  {
+    "name": "G3_Build_Ladder_01",
+    "category": "buildings",
+    "faces": 117,
+    "verts": 174,
+    "dims": [
+      0.83,
+      0.12,
+      3.18
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty"
+    ],
+    "thumb": "thumbs/G3_Build_Ladder_01.webp",
+    "image": "thumbs/G3_Build_Ladder_01.webp"
+  },
+  {
+    "name": "G3_Build_Lodge_01",
+    "category": "buildings",
+    "faces": 1616,
+    "verts": 2080,
+    "dims": [
+      9.51,
+      6.15,
+      6.4
+    ],
+    "materials": [
+      "G3_ENV_Plaster",
+      "G3_Wood_Dark",
+      "G3_Stone",
+      "G3_ENV_Moss",
+      "G3_ENV_RoofShingles",
+      "G3_ENV_WindowDark",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty"
+    ],
+    "thumb": "thumbs/G3_Build_Lodge_01.webp",
+    "image": "thumbs/G3_Build_Lodge_01.webp"
+  },
+  {
+    "name": "G3_Build_Palisade_Corner_01",
+    "category": "buildings",
+    "faces": 509,
+    "verts": 699,
+    "dims": [
+      3.27,
+      3.29,
+      3.3
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks"
+    ],
+    "thumb": "thumbs/G3_Build_Palisade_Corner_01.webp",
+    "image": "thumbs/G3_Build_Palisade_Corner_01.webp"
+  },
+  {
+    "name": "G3_Build_Palisade_Gate_01",
+    "category": "buildings",
+    "faces": 896,
+    "verts": 1216,
+    "dims": [
+      8.59,
+      2.15,
+      4.38
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty",
+      "G3_ENV_RoofShingles",
+      "G3_Stone"
+    ],
+    "thumb": "thumbs/G3_Build_Palisade_Gate_01.webp",
+    "image": "thumbs/G3_Build_Palisade_Gate_01.webp"
+  },
+  {
+    "name": "G3_Build_Palisade_Straight_01",
+    "category": "buildings",
+    "faces": 348,
+    "verts": 476,
+    "dims": [
+      4.41,
+      0.5,
+      2.89
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks"
+    ],
+    "thumb": "thumbs/G3_Build_Palisade_Straight_01.webp",
+    "image": "thumbs/G3_Build_Palisade_Straight_01.webp"
+  },
+  {
+    "name": "G3_Build_RuinTower_01",
+    "category": "buildings",
+    "faces": 2150,
+    "verts": 2191,
+    "dims": [
+      5.77,
+      6.38,
+      6.38
+    ],
+    "materials": [
+      "G3_Stone",
+      "G3_ENV_Moss",
+      "G3_ENV_Rock",
+      "G3_ENV_CaveDark"
+    ],
+    "thumb": "thumbs/G3_Build_RuinTower_01.webp",
+    "image": "thumbs/G3_Build_RuinTower_01.webp"
+  },
+  {
+    "name": "G3_Build_RuinWall_01",
+    "category": "buildings",
+    "faces": 1138,
+    "verts": 912,
+    "dims": [
+      6.55,
+      2.44,
+      4.13
+    ],
+    "materials": [
+      "G3_Stone",
+      "G3_ENV_Moss",
+      "G3_ENV_Rock"
+    ],
+    "thumb": "thumbs/G3_Build_RuinWall_01.webp",
+    "image": "thumbs/G3_Build_RuinWall_01.webp"
+  },
+  {
+    "name": "G3_Build_Shed_01",
+    "category": "buildings",
+    "faces": 312,
+    "verts": 440,
+    "dims": [
+      3.75,
+      3.11,
+      2.64
+    ],
+    "materials": [
+      "G3_Wood_Planks",
+      "G3_Wood_Dark",
+      "G3_ENV_RoofShingles",
+      "G3_Stone"
+    ],
+    "thumb": "thumbs/G3_Build_Shed_01.webp",
+    "image": "thumbs/G3_Build_Shed_01.webp"
+  },
+  {
+    "name": "G3_Build_Stairs_01",
+    "category": "buildings",
+    "faces": 144,
+    "verts": 192,
+    "dims": [
+      1.56,
+      3.12,
+      3.31
+    ],
+    "materials": [
+      "G3_Wood_Planks",
+      "G3_Wood_Dark",
+      "G3_Iron_Rusty"
+    ],
+    "thumb": "thumbs/G3_Build_Stairs_01.webp",
+    "image": "thumbs/G3_Build_Stairs_01.webp"
+  },
+  {
+    "name": "G3_Build_Table_01",
+    "category": "buildings",
+    "faces": 138,
+    "verts": 200,
+    "dims": [
+      1.81,
+      1.77,
+      0.87
+    ],
+    "materials": [
+      "G3_Wood_Planks",
+      "G3_Wood_Dark",
+      "G3_ENV_Canvas"
+    ],
+    "thumb": "thumbs/G3_Build_Table_01.webp",
+    "image": "thumbs/G3_Build_Table_01.webp"
+  },
+  {
+    "name": "G3_Build_Walkway_01",
+    "category": "buildings",
+    "faces": 240,
+    "verts": 320,
+    "dims": [
+      3.84,
+      1.62,
+      3.18
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty"
+    ],
+    "thumb": "thumbs/G3_Build_Walkway_01.webp",
+    "image": "thumbs/G3_Build_Walkway_01.webp"
+  },
+  {
+    "name": "G3_Build_Watchtower_01",
+    "category": "buildings",
+    "faces": 645,
+    "verts": 890,
+    "dims": [
+      5.03,
+      4.15,
+      7.73
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty",
+      "G3_ENV_RoofShingles"
+    ],
+    "thumb": "thumbs/G3_Build_Watchtower_01.webp",
+    "image": "thumbs/G3_Build_Watchtower_01.webp"
+  },
+  {
+    "name": "G3_Bush_Berry_01",
+    "category": "bushes",
+    "faces": 432,
+    "verts": 444,
+    "dims": [
+      1.96,
+      2.16,
+      1.96
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_Leaf_Berry",
+      "G3_ENV_Berry",
+      "G3_ENV_Flower"
+    ],
+    "thumb": "thumbs/G3_Bush_Berry_01.webp",
+    "image": "thumbs/G3_Bush_Berry_01.webp"
+  },
+  {
+    "name": "G3_Bush_Dry_01",
+    "category": "bushes",
+    "faces": 192,
+    "verts": 292,
+    "dims": [
+      1.72,
+      2.32,
+      1.48
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_Leaf_Dry",
+      "G3_ENV_Berry",
+      "G3_ENV_Flower"
+    ],
+    "thumb": "thumbs/G3_Bush_Dry_01.webp",
+    "image": "thumbs/G3_Bush_Dry_01.webp"
+  },
+  {
+    "name": "G3_Bush_Flower_01",
+    "category": "bushes",
+    "faces": 632,
+    "verts": 564,
+    "dims": [
+      1.78,
+      2.1,
+      1.41
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_Leaf_Bush",
+      "G3_ENV_Berry",
+      "G3_ENV_Flower"
+    ],
+    "thumb": "thumbs/G3_Bush_Flower_01.webp",
+    "image": "thumbs/G3_Bush_Flower_01.webp"
+  },
+  {
+    "name": "G3_Bush_Forest_01",
+    "category": "bushes",
+    "faces": 112,
+    "verts": 252,
+    "dims": [
+      2.45,
+      2.18,
+      2.16
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_Leaf_Bush",
+      "G3_ENV_Berry",
+      "G3_ENV_Flower"
+    ],
+    "thumb": "thumbs/G3_Bush_Forest_01.webp",
+    "image": "thumbs/G3_Bush_Forest_01.webp"
+  },
+  {
+    "name": "G3_Bush_Forest_02",
+    "category": "bushes",
+    "faces": 112,
+    "verts": 252,
+    "dims": [
+      1.52,
+      1.72,
+      1.52
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_Leaf_Bush",
+      "G3_ENV_Berry",
+      "G3_ENV_Flower"
+    ],
+    "thumb": "thumbs/G3_Bush_Forest_02.webp",
+    "image": "thumbs/G3_Bush_Forest_02.webp"
+  },
+  {
+    "name": "G3_Cave_Chamber_01",
+    "category": "caves",
+    "faces": 3296,
+    "verts": 2210,
+    "dims": [
+      10.86,
+      6.95,
+      9.35
+    ],
+    "materials": [
+      "G3_ENV_CaveRock",
+      "G3_ENV_CaveRockDark",
+      "G3_ENV_CaveDark",
+      "G3_ENV_Moss",
+      "G3_ENV_Rock",
+      "G3_ENV_Water",
+      "G3_ENV_Crystal"
+    ],
+    "thumb": "thumbs/G3_Cave_Chamber_01.webp",
+    "image": "thumbs/G3_Cave_Chamber_01.webp"
+  },
+  {
+    "name": "G3_Cave_Crystals_01",
+    "category": "caves",
+    "faces": 258,
+    "verts": 216,
+    "dims": [
+      1.74,
+      1.63,
+      1.05
+    ],
+    "materials": [
+      "G3_ENV_CaveRock",
+      "G3_ENV_Crystal",
+      "G3_ENV_Rock"
+    ],
+    "thumb": "thumbs/G3_Cave_Crystals_01.webp",
+    "image": "thumbs/G3_Cave_Crystals_01.webp"
+  },
+  {
+    "name": "G3_Cave_Entrance_01",
+    "category": "caves",
+    "faces": 1808,
+    "verts": 964,
+    "dims": [
+      8.86,
+      5.55,
+      5.31
+    ],
+    "materials": [
+      "G3_ENV_CaveRock",
+      "G3_ENV_CaveRockDark",
+      "G3_ENV_CaveDark",
+      "G3_ENV_Moss",
+      "G3_ENV_Rock"
+    ],
+    "thumb": "thumbs/G3_Cave_Entrance_01.webp",
+    "image": "thumbs/G3_Cave_Entrance_01.webp"
+  },
+  {
+    "name": "G3_Cave_Mine_Entrance_01",
+    "category": "caves",
+    "faces": 1880,
+    "verts": 1212,
+    "dims": [
+      9.45,
+      7.09,
+      6.69
+    ],
+    "materials": [
+      "G3_ENV_CaveRock",
+      "G3_ENV_CaveDark",
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty",
+      "G3_ENV_Rock",
+      "G3_ENV_Moss",
+      "G3_ENV_Crystal"
+    ],
+    "thumb": "thumbs/G3_Cave_Mine_Entrance_01.webp",
+    "image": "thumbs/G3_Cave_Mine_Entrance_01.webp"
+  },
+  {
+    "name": "G3_Cave_Mine_Support_01",
+    "category": "caves",
+    "faces": 78,
+    "verts": 104,
+    "dims": [
+      2.78,
+      0.63,
+      2.91
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Stone",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Cave_Mine_Support_01.webp",
+    "image": "thumbs/G3_Cave_Mine_Support_01.webp"
+  },
+  {
+    "name": "G3_Cave_Stalagmites_01",
+    "category": "caves",
+    "faces": 144,
+    "verts": 138,
+    "dims": [
+      2.15,
+      2.19,
+      1.6
+    ],
+    "materials": [
+      "G3_ENV_CaveRock",
+      "G3_ENV_CaveRockDark"
+    ],
+    "thumb": "thumbs/G3_Cave_Stalagmites_01.webp",
+    "image": "thumbs/G3_Cave_Stalagmites_01.webp"
+  },
+  {
+    "name": "G3_Cave_Tunnel_01",
+    "category": "caves",
+    "faces": 502,
+    "verts": 314,
+    "dims": [
+      7.43,
+      4.8,
+      6.27
+    ],
+    "materials": [
+      "G3_ENV_CaveRock",
+      "G3_ENV_CaveRockDark",
+      "G3_ENV_CaveDark",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Cave_Tunnel_01.webp",
+    "image": "thumbs/G3_Cave_Tunnel_01.webp"
+  },
+  {
+    "name": "G3_Cliff_Arch_01",
+    "category": "cliffs",
+    "faces": 1680,
+    "verts": 852,
+    "dims": [
+      8.69,
+      7.0,
+      7.64
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Cliff_Arch_01.webp",
+    "image": "thumbs/G3_Cliff_Arch_01.webp"
+  },
+  {
+    "name": "G3_Cliff_Corner_01",
+    "category": "caves",
+    "faces": 2880,
+    "verts": 1470,
+    "dims": [
+      9.51,
+      8.76,
+      14.02
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Cliff_Corner_01.webp",
+    "image": "thumbs/G3_Cliff_Corner_01.webp"
+  },
+  {
+    "name": "G3_Cliff_Overhang_01",
+    "category": "caves",
+    "faces": 3920,
+    "verts": 2004,
+    "dims": [
+      12.31,
+      7.29,
+      14.45
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Cliff_Overhang_01.webp",
+    "image": "thumbs/G3_Cliff_Overhang_01.webp"
+  },
+  {
+    "name": "G3_Cliff_Spire_01",
+    "category": "cliffs",
+    "faces": 1840,
+    "verts": 936,
+    "dims": [
+      5.41,
+      6.27,
+      11.22
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Cliff_Spire_01.webp",
+    "image": "thumbs/G3_Cliff_Spire_01.webp"
+  },
+  {
+    "name": "G3_Cliff_Stairs_01",
+    "category": "caves",
+    "faces": 1020,
+    "verts": 584,
+    "dims": [
+      5.32,
+      7.61,
+      5.93
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Cliff_Stairs_01.webp",
+    "image": "thumbs/G3_Cliff_Stairs_01.webp"
+  },
+  {
+    "name": "G3_Cliff_Wall_01",
+    "category": "cliffs",
+    "faces": 2800,
+    "verts": 1422,
+    "dims": [
+      17.88,
+      6.42,
+      11.75
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Cliff_Wall_01.webp",
+    "image": "thumbs/G3_Cliff_Wall_01.webp"
+  },
+  {
+    "name": "G3_Plant_Fern_01",
+    "category": "bushes",
+    "faces": 16,
+    "verts": 46,
+    "dims": [
+      1.2,
+      1.25,
+      1.04
+    ],
+    "materials": [
+      "G3_ENV_Fern",
+      "G3_Bark"
+    ],
+    "thumb": "thumbs/G3_Plant_Fern_01.webp",
+    "image": "thumbs/G3_Plant_Fern_01.webp"
+  },
+  {
+    "name": "G3_Plant_Grass_01",
+    "category": "bushes",
+    "faces": 4,
+    "verts": 16,
+    "dims": [
+      0.72,
+      0.72,
+      0.55
+    ],
+    "materials": [
+      "G3_ENV_Grass"
+    ],
+    "thumb": "thumbs/G3_Plant_Grass_01.webp",
+    "image": "thumbs/G3_Plant_Grass_01.webp"
+  },
+  {
+    "name": "G3_Plant_Grass_Dry_01",
+    "category": "bushes",
+    "faces": 4,
+    "verts": 16,
+    "dims": [
+      0.72,
+      0.72,
+      0.55
+    ],
+    "materials": [
+      "G3_ENV_Grass_Dry"
+    ],
+    "thumb": "thumbs/G3_Plant_Grass_Dry_01.webp",
+    "image": "thumbs/G3_Plant_Grass_Dry_01.webp"
+  },
+  {
+    "name": "G3_Plant_Reed_01",
+    "category": "bushes",
+    "faces": 239,
+    "verts": 200,
+    "dims": [
+      0.9,
+      0.88,
+      1.86
+    ],
+    "materials": [
+      "G3_ENV_Grass",
+      "G3_Bark",
+      "G3_ENV_Grass_Dry"
+    ],
+    "thumb": "thumbs/G3_Plant_Reed_01.webp",
+    "image": "thumbs/G3_Plant_Reed_01.webp"
+  },
+  {
+    "name": "G3_Plant_Wheat_01",
+    "category": "bushes",
+    "faces": 5,
+    "verts": 20,
+    "dims": [
+      0.95,
+      0.9,
+      1.15
+    ],
+    "materials": [
+      "G3_ENV_Wheat"
+    ],
+    "thumb": "thumbs/G3_Plant_Wheat_01.webp",
+    "image": "thumbs/G3_Plant_Wheat_01.webp"
+  },
+  {
+    "name": "G3_Prop_Barrel_01",
+    "category": "props",
+    "faces": 236,
+    "verts": 276,
+    "dims": [
+      0.79,
+      0.78,
+      0.88
+    ],
+    "materials": [
+      "G3_Wood_Planks",
+      "G3_Wood_Dark",
+      "G3_Iron_Rusty"
+    ],
+    "thumb": "thumbs/G3_Prop_Barrel_01.webp",
+    "image": "thumbs/G3_Prop_Barrel_01.webp"
+  },
+  {
+    "name": "G3_Prop_Bench_01",
+    "category": "props",
+    "faces": 246,
+    "verts": 240,
+    "dims": [
+      1.8,
+      0.6,
+      1.11
+    ],
+    "materials": [
+      "G3_Wood_Planks",
+      "G3_Wood_Dark",
+      "G3_Iron_Rusty"
+    ],
+    "thumb": "thumbs/G3_Prop_Bench_01.webp",
+    "image": "thumbs/G3_Prop_Bench_01.webp"
+  },
+  {
+    "name": "G3_Prop_Bridge_01",
+    "category": "props",
+    "faces": 174,
+    "verts": 232,
+    "dims": [
+      4.47,
+      1.7,
+      1.42
+    ],
+    "materials": [
+      "G3_Wood_Planks",
+      "G3_Wood_Dark",
+      "G3_Stone",
+      "G3_Iron_Rusty"
+    ],
+    "thumb": "thumbs/G3_Prop_Bridge_01.webp",
+    "image": "thumbs/G3_Prop_Bridge_01.webp"
+  },
+  {
+    "name": "G3_Prop_Campfire_01",
+    "category": "props",
+    "faces": 1009,
+    "verts": 640,
+    "dims": [
+      1.96,
+      1.93,
+      1.29
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss",
+      "G3_Bark",
+      "G3_Flame",
+      "G3_ENV_Ember",
+      "G3_ENV_IronDark"
+    ],
+    "thumb": "thumbs/G3_Prop_Campfire_01.webp",
+    "image": "thumbs/G3_Prop_Campfire_01.webp"
+  },
+  {
+    "name": "G3_Prop_Cart_01",
+    "category": "props",
+    "faces": 312,
+    "verts": 452,
+    "dims": [
+      2.82,
+      1.42,
+      0.85
+    ],
+    "materials": [
+      "G3_Wood_Planks",
+      "G3_Wood_Dark",
+      "G3_Iron_Rusty"
+    ],
+    "thumb": "thumbs/G3_Prop_Cart_01.webp",
+    "image": "thumbs/G3_Prop_Cart_01.webp"
+  },
+  {
+    "name": "G3_Prop_Chest_01",
+    "category": "props",
+    "faces": 234,
+    "verts": 262,
+    "dims": [
+      0.95,
+      0.64,
+      0.76
+    ],
+    "materials": [
+      "G3_Wood_Planks",
+      "G3_Wood_Dark",
+      "G3_Iron_Rusty",
+      "G3_ENV_OvenInterior"
+    ],
+    "thumb": "thumbs/G3_Prop_Chest_01.webp",
+    "image": "thumbs/G3_Prop_Chest_01.webp"
+  },
+  {
+    "name": "G3_Prop_Crate_01",
+    "category": "props",
+    "faces": 126,
+    "verts": 168,
+    "dims": [
+      0.88,
+      0.7,
+      0.67
+    ],
+    "materials": [
+      "G3_Wood_Planks",
+      "G3_Wood_Dark",
+      "G3_Iron_Rusty"
+    ],
+    "thumb": "thumbs/G3_Prop_Crate_01.webp",
+    "image": "thumbs/G3_Prop_Crate_01.webp"
+  },
+  {
+    "name": "G3_Prop_Fence_01",
+    "category": "props",
+    "faces": 30,
+    "verts": 40,
+    "dims": [
+      2.73,
+      0.13,
+      1.16
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks"
+    ],
+    "thumb": "thumbs/G3_Prop_Fence_01.webp",
+    "image": "thumbs/G3_Prop_Fence_01.webp"
+  },
+  {
+    "name": "G3_Prop_Flowers_01",
+    "category": "props",
+    "faces": 367,
+    "verts": 292,
+    "dims": [
+      0.58,
+      0.53,
+      0.6
+    ],
+    "materials": [
+      "G3_ENV_Stem",
+      "G3_ENV_Flower",
+      "G3_ENV_Flower_Yellow",
+      "G3_ENV_Grass"
+    ],
+    "thumb": "thumbs/G3_Prop_Flowers_01.webp",
+    "image": "thumbs/G3_Prop_Flowers_01.webp"
+  },
+  {
+    "name": "G3_Prop_Gravestone_01",
+    "category": "props",
+    "faces": 104,
+    "verts": 80,
+    "dims": [
+      0.95,
+      0.55,
+      1.13
+    ],
+    "materials": [
+      "G3_Stone",
+      "G3_ENV_Moss",
+      "G3_Iron_Rusty"
+    ],
+    "thumb": "thumbs/G3_Prop_Gravestone_01.webp",
+    "image": "thumbs/G3_Prop_Gravestone_01.webp"
+  },
+  {
+    "name": "G3_Prop_Haystack_01",
+    "category": "props",
+    "faces": 767,
+    "verts": 424,
+    "dims": [
+      1.74,
+      1.82,
+      2.08
+    ],
+    "materials": [
+      "G3_ENV_Hay",
+      "G3_Wood_Dark"
+    ],
+    "thumb": "thumbs/G3_Prop_Haystack_01.webp",
+    "image": "thumbs/G3_Prop_Haystack_01.webp"
+  },
+  {
+    "name": "G3_Prop_Log_01",
+    "category": "props",
+    "faces": 495,
+    "verts": 362,
+    "dims": [
+      3.12,
+      0.99,
+      0.76
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_CutWood",
+      "G3_ENV_Moss",
+      "G3_ENV_MushroomCap",
+      "G3_ENV_MushroomStem"
+    ],
+    "thumb": "thumbs/G3_Prop_Log_01.webp",
+    "image": "thumbs/G3_Prop_Log_01.webp"
+  },
+  {
+    "name": "G3_Prop_Mushrooms_01",
+    "category": "props",
+    "faces": 103,
+    "verts": 80,
+    "dims": [
+      0.3,
+      0.32,
+      0.36
+    ],
+    "materials": [
+      "G3_ENV_MushroomCap",
+      "G3_ENV_MushroomStem",
+      "G3_ENV_MushroomGills"
+    ],
+    "thumb": "thumbs/G3_Prop_Mushrooms_01.webp",
+    "image": "thumbs/G3_Prop_Mushrooms_01.webp"
+  },
+  {
+    "name": "G3_Prop_Mushrooms_02",
+    "category": "props",
+    "faces": 391,
+    "verts": 264,
+    "dims": [
+      0.4,
+      0.42,
+      0.41
+    ],
+    "materials": [
+      "G3_ENV_MushroomCap_Red",
+      "G3_ENV_MushroomStem",
+      "G3_ENV_MushroomGills",
+      "G3_ENV_MushroomSpot"
+    ],
+    "thumb": "thumbs/G3_Prop_Mushrooms_02.webp",
+    "image": "thumbs/G3_Prop_Mushrooms_02.webp"
+  },
+  {
+    "name": "G3_Prop_Mushrooms_03",
+    "category": "props",
+    "faces": 103,
+    "verts": 80,
+    "dims": [
+      0.14,
+      0.15,
+      0.29
+    ],
+    "materials": [
+      "G3_ENV_MushroomCap_Orange",
+      "G3_ENV_MushroomStem",
+      "G3_ENV_MushroomGills"
+    ],
+    "thumb": "thumbs/G3_Prop_Mushrooms_03.webp",
+    "image": "thumbs/G3_Prop_Mushrooms_03.webp"
+  },
+  {
+    "name": "G3_Prop_Mushrooms_04",
+    "category": "props",
+    "faces": 131,
+    "verts": 108,
+    "dims": [
+      0.46,
+      0.48,
+      0.55
+    ],
+    "materials": [
+      "G3_ENV_MushroomCap_Pale",
+      "G3_ENV_MushroomStem",
+      "G3_ENV_MushroomGills"
+    ],
+    "thumb": "thumbs/G3_Prop_Mushrooms_04.webp",
+    "image": "thumbs/G3_Prop_Mushrooms_04.webp"
+  },
+  {
+    "name": "G3_Prop_Mushrooms_05",
+    "category": "props",
+    "faces": 114,
+    "verts": 98,
+    "dims": [
+      0.14,
+      0.14,
+      0.57
+    ],
+    "materials": [
+      "G3_ENV_MushroomCap_Dark",
+      "G3_ENV_MushroomStem",
+      "G3_ENV_MushroomGills"
+    ],
+    "thumb": "thumbs/G3_Prop_Mushrooms_05.webp",
+    "image": "thumbs/G3_Prop_Mushrooms_05.webp"
+  },
+  {
+    "name": "G3_Prop_OreVein_01",
+    "category": "props",
+    "faces": 449,
+    "verts": 274,
+    "dims": [
+      2.6,
+      3.13,
+      2.3
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss",
+      "G3_ENV_Crystal"
+    ],
+    "thumb": "thumbs/G3_Prop_OreVein_01.webp",
+    "image": "thumbs/G3_Prop_OreVein_01.webp"
+  },
+  {
+    "name": "G3_Prop_Oven_01",
+    "category": "props",
+    "faces": 589,
+    "verts": 370,
+    "dims": [
+      1.99,
+      1.43,
+      1.93
+    ],
+    "materials": [
+      "G3_Stone",
+      "G3_Wood_Planks",
+      "G3_Wood_Dark",
+      "G3_Iron_Rusty",
+      "G3_ENV_Ember",
+      "G3_ENV_OvenInterior",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Prop_Oven_01.webp",
+    "image": "thumbs/G3_Prop_Oven_01.webp"
+  },
+  {
+    "name": "G3_Prop_RuinPillar_01",
+    "category": "props",
+    "faces": 214,
+    "verts": 148,
+    "dims": [
+      1.07,
+      1.07,
+      3.78
+    ],
+    "materials": [
+      "G3_Stone",
+      "G3_ENV_Moss",
+      "G3_ENV_Rock"
+    ],
+    "thumb": "thumbs/G3_Prop_RuinPillar_01.webp",
+    "image": "thumbs/G3_Prop_RuinPillar_01.webp"
+  },
+  {
+    "name": "G3_Prop_Signpost_01",
+    "category": "props",
+    "faces": 90,
+    "verts": 76,
+    "dims": [
+      1.56,
+      0.24,
+      2.2
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty"
+    ],
+    "thumb": "thumbs/G3_Prop_Signpost_01.webp",
+    "image": "thumbs/G3_Prop_Signpost_01.webp"
+  },
+  {
+    "name": "G3_Prop_StandingStone_01",
+    "category": "props",
+    "faces": 658,
+    "verts": 354,
+    "dims": [
+      1.16,
+      1.22,
+      3.04
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss",
+      "G3_ENV_Crystal"
+    ],
+    "thumb": "thumbs/G3_Prop_StandingStone_01.webp",
+    "image": "thumbs/G3_Prop_StandingStone_01.webp"
+  },
+  {
+    "name": "G3_Prop_StoneWall_01",
+    "category": "props",
+    "faces": 318,
+    "verts": 292,
+    "dims": [
+      3.22,
+      0.54,
+      0.92
+    ],
+    "materials": [
+      "G3_Stone",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Prop_StoneWall_01.webp",
+    "image": "thumbs/G3_Prop_StoneWall_01.webp"
+  },
+  {
+    "name": "G3_Prop_Stump_01",
+    "category": "props",
+    "faces": 417,
+    "verts": 925,
+    "dims": [
+      1.02,
+      1.03,
+      0.76
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_CutWood",
+      "G3_ENV_Moss",
+      "G3_ENV_Ring"
+    ],
+    "thumb": "thumbs/G3_Prop_Stump_01.webp",
+    "image": "thumbs/G3_Prop_Stump_01.webp"
+  },
+  {
+    "name": "G3_Prop_Stump_Beech_01",
+    "category": "props",
+    "faces": 369,
+    "verts": 904,
+    "dims": [
+      1.61,
+      1.51,
+      0.55
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_CutWood",
+      "G3_ENV_Moss",
+      "G3_ENV_Ring"
+    ],
+    "thumb": "thumbs/G3_Prop_Stump_Beech_01.webp",
+    "image": "thumbs/G3_Prop_Stump_Beech_01.webp"
+  },
+  {
+    "name": "G3_Prop_Stump_Birch_01",
+    "category": "props",
+    "faces": 313,
+    "verts": 859,
+    "dims": [
+      1.11,
+      1.25,
+      0.54
+    ],
+    "materials": [
+      "G3_ENV_BirchBark",
+      "G3_ENV_CutWood",
+      "G3_ENV_Moss",
+      "G3_ENV_Ring"
+    ],
+    "thumb": "thumbs/G3_Prop_Stump_Birch_01.webp",
+    "image": "thumbs/G3_Prop_Stump_Birch_01.webp"
+  },
+  {
+    "name": "G3_Prop_Stump_Dead_01",
+    "category": "props",
+    "faces": 315,
+    "verts": 862,
+    "dims": [
+      1.26,
+      1.38,
+      0.61
+    ],
+    "materials": [
+      "G3_ENV_DarkBark",
+      "G3_ENV_CutWood",
+      "G3_ENV_Moss",
+      "G3_ENV_Ring"
+    ],
+    "thumb": "thumbs/G3_Prop_Stump_Dead_01.webp",
+    "image": "thumbs/G3_Prop_Stump_Dead_01.webp"
+  },
+  {
+    "name": "G3_Prop_Stump_Dead_Broken_01",
+    "category": "props",
+    "faces": 281,
+    "verts": 832,
+    "dims": [
+      0.98,
+      0.98,
+      0.41
+    ],
+    "materials": [
+      "G3_ENV_DarkBark",
+      "G3_ENV_CutWood",
+      "G3_ENV_Moss",
+      "G3_ENV_Ring"
+    ],
+    "thumb": "thumbs/G3_Prop_Stump_Dead_Broken_01.webp",
+    "image": "thumbs/G3_Prop_Stump_Dead_Broken_01.webp"
+  },
+  {
+    "name": "G3_Prop_Stump_Oak_Large_01",
+    "category": "props",
+    "faces": 445,
+    "verts": 961,
+    "dims": [
+      2.11,
+      2.15,
+      0.74
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_CutWood",
+      "G3_ENV_Moss",
+      "G3_ENV_Ring"
+    ],
+    "thumb": "thumbs/G3_Prop_Stump_Oak_Large_01.webp",
+    "image": "thumbs/G3_Prop_Stump_Oak_Large_01.webp"
+  },
+  {
+    "name": "G3_Prop_Stump_Oak_Young_01",
+    "category": "props",
+    "faces": 355,
+    "verts": 886,
+    "dims": [
+      1.19,
+      1.24,
+      0.51
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_CutWood",
+      "G3_ENV_Moss",
+      "G3_ENV_Ring"
+    ],
+    "thumb": "thumbs/G3_Prop_Stump_Oak_Young_01.webp",
+    "image": "thumbs/G3_Prop_Stump_Oak_Young_01.webp"
+  },
+  {
+    "name": "G3_Prop_Stump_Pine_Tall_01",
+    "category": "props",
+    "faces": 337,
+    "verts": 877,
+    "dims": [
+      1.38,
+      1.38,
+      0.62
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_CutWood",
+      "G3_ENV_Moss",
+      "G3_ENV_Ring"
+    ],
+    "thumb": "thumbs/G3_Prop_Stump_Pine_Tall_01.webp",
+    "image": "thumbs/G3_Prop_Stump_Pine_Tall_01.webp"
+  },
+  {
+    "name": "G3_Prop_Stump_Pine_Young_01",
+    "category": "props",
+    "faces": 301,
+    "verts": 844,
+    "dims": [
+      0.99,
+      0.99,
+      0.45
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_CutWood",
+      "G3_ENV_Moss",
+      "G3_ENV_Ring"
+    ],
+    "thumb": "thumbs/G3_Prop_Stump_Pine_Young_01.webp",
+    "image": "thumbs/G3_Prop_Stump_Pine_Young_01.webp"
+  },
+  {
+    "name": "G3_Prop_Stump_Willow_01",
+    "category": "props",
+    "faces": 409,
+    "verts": 928,
+    "dims": [
+      1.8,
+      1.61,
+      0.52
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_CutWood",
+      "G3_ENV_Moss",
+      "G3_ENV_Ring"
+    ],
+    "thumb": "thumbs/G3_Prop_Stump_Willow_01.webp",
+    "image": "thumbs/G3_Prop_Stump_Willow_01.webp"
+  },
+  {
+    "name": "G3_Prop_Tent_01",
+    "category": "props",
+    "faces": 109,
+    "verts": 151,
+    "dims": [
+      2.84,
+      2.12,
+      1.4
+    ],
+    "materials": [
+      "G3_ENV_Canvas",
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty"
+    ],
+    "thumb": "thumbs/G3_Prop_Tent_01.webp",
+    "image": "thumbs/G3_Prop_Tent_01.webp"
+  },
+  {
+    "name": "G3_Prop_Well_01",
+    "category": "props",
+    "faces": 564,
+    "verts": 646,
+    "dims": [
+      2.61,
+      2.15,
+      2.98
+    ],
+    "materials": [
+      "G3_Stone",
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Thatch",
+      "G3_Iron_Rusty",
+      "G3_ENV_Water",
+      "G3_Leather_Rope",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Prop_Well_01.webp",
+    "image": "thumbs/G3_Prop_Well_01.webp"
+  },
+  {
+    "name": "G3_Quiver_01",
+    "category": "arrows",
+    "faces": 233,
+    "verts": 349,
+    "dims": [
+      0.34,
+      0.33,
+      1.48
+    ],
+    "materials": [
+      "G3_Leather_Rope",
+      "G3_Wood_Dark",
+      "G3_Iron_Rusty",
+      "G3_ENV_FeatherDark",
+      "G3_ENV_FeatherLight",
+      "G3_ENV_Ember"
+    ],
+    "thumb": "thumbs/G3_Quiver_01.webp",
+    "image": "thumbs/G3_Quiver_01.webp"
+  },
+  {
+    "name": "G3_Rock_Flat_01",
+    "category": "rocks",
+    "faces": 400,
+    "verts": 204,
+    "dims": [
+      3.85,
+      3.01,
+      0.91
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Rock_Flat_01.webp",
+    "image": "thumbs/G3_Rock_Flat_01.webp"
+  },
+  {
+    "name": "G3_Rock_Pile_01",
+    "category": "rocks",
+    "faces": 560,
+    "verts": 294,
+    "dims": [
+      2.24,
+      2.85,
+      1.09
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Rock_Pile_01.webp",
+    "image": "thumbs/G3_Rock_Pile_01.webp"
+  },
+  {
+    "name": "G3_Rock_Small_01",
+    "category": "rocks",
+    "faces": 400,
+    "verts": 204,
+    "dims": [
+      1.07,
+      1.49,
+      0.9
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Rock_Small_01.webp",
+    "image": "thumbs/G3_Rock_Small_01.webp"
+  },
+  {
+    "name": "G3_Rock_Small_02",
+    "category": "rocks",
+    "faces": 320,
+    "verts": 162,
+    "dims": [
+      1.58,
+      2.03,
+      1.19
+    ],
+    "materials": [
+      "G3_ENV_Rock",
+      "G3_ENV_Moss"
+    ],
+    "thumb": "thumbs/G3_Rock_Small_02.webp",
+    "image": "thumbs/G3_Rock_Small_02.webp"
+  },
+  {
+    "name": "G3_Tree_Beech_01",
+    "category": "trees",
+    "faces": 437,
+    "verts": 903,
+    "dims": [
+      8.7,
+      8.85,
+      9.55
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_Leaf_Birch"
+    ],
+    "thumb": "thumbs/G3_Tree_Beech_01.webp",
+    "image": "thumbs/G3_Tree_Beech_01.webp"
+  },
+  {
+    "name": "G3_Tree_Birch_01",
+    "category": "trees",
+    "faces": 463,
+    "verts": 984,
+    "dims": [
+      7.91,
+      7.18,
+      11.05
+    ],
+    "materials": [
+      "G3_ENV_BirchBark",
+      "G3_ENV_Leaf_Birch"
+    ],
+    "thumb": "thumbs/G3_Tree_Birch_01.webp",
+    "image": "thumbs/G3_Tree_Birch_01.webp"
+  },
+  {
+    "name": "G3_Tree_Dead_01",
+    "category": "trees",
+    "faces": 541,
+    "verts": 677,
+    "dims": [
+      6.36,
+      6.58,
+      6.8
+    ],
+    "materials": [
+      "G3_ENV_DarkBark"
+    ],
+    "thumb": "thumbs/G3_Tree_Dead_01.webp",
+    "image": "thumbs/G3_Tree_Dead_01.webp"
+  },
+  {
+    "name": "G3_Tree_Dead_Broken_01",
+    "category": "trees",
+    "faces": 206,
+    "verts": 257,
+    "dims": [
+      2.79,
+      2.48,
+      4.39
+    ],
+    "materials": [
+      "G3_ENV_DarkBark"
+    ],
+    "thumb": "thumbs/G3_Tree_Dead_Broken_01.webp",
+    "image": "thumbs/G3_Tree_Dead_Broken_01.webp"
+  },
+  {
+    "name": "G3_Tree_Oak_Large_01",
+    "category": "trees",
+    "faces": 493,
+    "verts": 1038,
+    "dims": [
+      12.48,
+      11.6,
+      14.22
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_Leaf_Oak"
+    ],
+    "thumb": "thumbs/G3_Tree_Oak_Large_01.webp",
+    "image": "thumbs/G3_Tree_Oak_Large_01.webp"
+  },
+  {
+    "name": "G3_Tree_Oak_Young_01",
+    "category": "trees",
+    "faces": 387,
+    "verts": 792,
+    "dims": [
+      7.79,
+      8.02,
+      8.09
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_Leaf_Oak"
+    ],
+    "thumb": "thumbs/G3_Tree_Oak_Young_01.webp",
+    "image": "thumbs/G3_Tree_Oak_Young_01.webp"
+  },
+  {
+    "name": "G3_Tree_Pine_Tall_01",
+    "category": "trees",
+    "faces": 1548,
+    "verts": 3531,
+    "dims": [
+      8.62,
+      8.45,
+      18.12
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_PineNeedles"
+    ],
+    "thumb": "thumbs/G3_Tree_Pine_Tall_01.webp",
+    "image": "thumbs/G3_Tree_Pine_Tall_01.webp"
+  },
+  {
+    "name": "G3_Tree_Pine_Young_01",
+    "category": "trees",
+    "faces": 1222,
+    "verts": 2759,
+    "dims": [
+      5.44,
+      5.02,
+      11.07
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_PineNeedles"
+    ],
+    "thumb": "thumbs/G3_Tree_Pine_Young_01.webp",
+    "image": "thumbs/G3_Tree_Pine_Young_01.webp"
+  },
+  {
+    "name": "G3_Tree_Willow_01",
+    "category": "trees",
+    "faces": 483,
+    "verts": 998,
+    "dims": [
+      8.83,
+      8.65,
+      8.42
+    ],
+    "materials": [
+      "G3_Bark",
+      "G3_ENV_Leaf_Birch"
+    ],
+    "thumb": "thumbs/G3_Tree_Willow_01.webp",
+    "image": "thumbs/G3_Tree_Willow_01.webp"
+  },
+  {
+    "name": "G3_Weapon_Bow_01",
+    "category": "weapons",
+    "faces": 185,
+    "verts": 214,
+    "dims": [
+      0.29,
+      0.11,
+      1.87
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Leather_Rope",
+      "G3_Iron_Rusty",
+      "G3_ENV_Canvas"
+    ],
+    "thumb": "thumbs/G3_Weapon_Bow_01.webp",
+    "image": "thumbs/G3_Weapon_Bow_01.webp"
+  },
+  {
+    "name": "G3_Weapon_Crossbow_01",
+    "category": "weapons",
+    "faces": 224,
+    "verts": 275,
+    "dims": [
+      1.69,
+      1.85,
+      0.31
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty",
+      "G3_Leather_Rope",
+      "G3_ENV_FeatherDark"
+    ],
+    "thumb": "thumbs/G3_Weapon_Crossbow_01.webp",
+    "image": "thumbs/G3_Weapon_Crossbow_01.webp"
+  },
+  {
+    "name": "G3_Weapon_FishingRod_01",
+    "category": "weapons",
+    "faces": 218,
+    "verts": 272,
+    "dims": [
+      1.05,
+      0.19,
+      2.55
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Leather_Rope",
+      "G3_Iron_Rusty",
+      "G3_ENV_Canvas",
+      "G3_ENV_Berry",
+      "G3_Wood_Planks"
+    ],
+    "thumb": "thumbs/G3_Weapon_FishingRod_01.webp",
+    "image": "thumbs/G3_Weapon_FishingRod_01.webp"
+  },
+  {
+    "name": "G3_Weapon_Rifle_01",
+    "category": "weapons",
+    "faces": 158,
+    "verts": 236,
+    "dims": [
+      0.2,
+      1.96,
+      0.36
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty",
+      "G3_ENV_IronDark",
+      "G3_Leather_Rope"
+    ],
+    "thumb": "thumbs/G3_Weapon_Rifle_01.webp",
+    "image": "thumbs/G3_Weapon_Rifle_01.webp"
+  },
+  {
+    "name": "G3_Weapon_TOZ_01",
+    "category": "weapons",
+    "faces": 176,
+    "verts": 272,
+    "dims": [
+      0.22,
+      1.96,
+      0.32
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty",
+      "G3_ENV_IronDark",
+      "G3_Leather_Rope"
+    ],
+    "thumb": "thumbs/G3_Weapon_TOZ_01.webp",
+    "image": "thumbs/G3_Weapon_TOZ_01.webp"
+  }
+]

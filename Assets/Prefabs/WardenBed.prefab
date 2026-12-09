@@ -27,8 +27,8 @@ Transform:
   m_GameObject: {fileID: 2961121601525783913}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 100, y: 99.999985, z: 99.999985}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6774226585462998276}
@@ -40,7 +40,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2961121601525783913}
-  m_Mesh: {fileID: -6968846074178130577, guid: 28b42a77010231144b60a7853a65b932, type: 3}
+  m_Mesh: {fileID: -3647046868587597729, guid: 1685b50edfb002d4eaa9bffb97c5ab32, type: 3}
 --- !u!23 &8123069859037614745
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -66,7 +66,9 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -876546973899608171, guid: 28b42a77010231144b60a7853a65b932, type: 3}
+  - {fileID: 2100000, guid: 09b4ba0bdb39fca48a0dcc5ddf270515, type: 2}
+  - {fileID: 2100000, guid: 30b2fab26786cb34e9c286929ec16887, type: 2}
+  - {fileID: 2100000, guid: 93e9bbcd55f7e0242b2b416e87994668, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -90,6 +92,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &3598744627448162704
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1712682391645182382}
+  m_Layer: 8
+  m_Name: Rest Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1712682391645182382
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3598744627448162704}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.24, y: 0, z: 0.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6774226585462998276}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &9206642192638413460
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,6 +134,7 @@ GameObject:
   - component: {fileID: 6774226585462998276}
   - component: {fileID: 9014534474082465994}
   - component: {fileID: 2225018454989460226}
+  - component: {fileID: 3330903733304594278}
   m_Layer: 8
   m_Name: WardenBed
   m_TagString: Bed
@@ -122,6 +156,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8324060868604199408}
+  - {fileID: 1712682391645182382}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9014534474082465994
@@ -155,5 +190,21 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.2, y: 0.6, z: 2.2}
-  m_Center: {x: 0, y: 0.3, z: 0}
+  m_Size: {x: 1.17, y: 0.74, z: 2.05}
+  m_Center: {x: 0, y: 0.37, z: 0}
+--- !u!208 &3330903733304594278
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9206642192638413460}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.585, y: 0.37, z: 1.025}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0.37, z: 0}
+  m_TimeToStationary: 0.5

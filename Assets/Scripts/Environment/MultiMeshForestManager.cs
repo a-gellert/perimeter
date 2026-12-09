@@ -74,6 +74,14 @@ namespace Perimeter.Environment
             }
         }
 
+        private void LateUpdate()
+        {
+            if (Application.isPlaying)
+            {
+                MultiMeshForestFarBatch.Flush();
+            }
+        }
+
         public void LoadDefaultAssetsIfNeeded()
         {
             if (terrainCollider == null)

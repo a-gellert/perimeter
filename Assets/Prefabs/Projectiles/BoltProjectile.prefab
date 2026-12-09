@@ -26,9 +26,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4145557163378507004}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: -0.18}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+  m_LocalPosition: {x: 0, y: 0, z: -0.45999992}
+  m_LocalScale: {x: 100, y: 99.999985, z: 99.999985}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 858145452856036338}
@@ -40,7 +40,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4145557163378507004}
-  m_Mesh: {fileID: 907453100373556369, guid: 6878867dc8c01ce45b42529511c8164e, type: 3}
+  m_Mesh: {fileID: -5491424225638430380, guid: 3d76ebca503b7ce49862ceda1230442c, type: 3}
 --- !u!23 &294721363981870440
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -66,7 +66,9 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 208697683d719904396586597b9eb246, type: 2}
+  - {fileID: 2100000, guid: fac960bc98d4e6849824fd6980b8580e, type: 2}
+  - {fileID: 2100000, guid: 3231efdf48b40aa49a2732db01da2571, type: 2}
+  - {fileID: 2100000, guid: 6194019c564a49f49a504fe53ea2d0c8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -164,4 +166,7 @@ MonoBehaviour:
   maxLifetime: 30
   pickupDelay: 0.15
   airDrag: 0.015
+  maxRockBounces: 3
+  rockBounceSpeedRetention: 0.38
+  rockBounceScatter: 1.2
   visualRoot: {fileID: 7915958351303353811}

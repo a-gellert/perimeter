@@ -12,6 +12,7 @@ namespace Perimeter.Player
     /// The rod, line and bobber are all animated so the process reads clearly in
     /// first person.
     /// </summary>
+    [DefaultExecutionOrder(30)]
     public class PlayerFishingRod : MonoBehaviour
     {
         private enum FishingState
@@ -265,7 +266,6 @@ namespace Perimeter.Player
             }
 
             AnimateRod(dt);
-            UpdateLine();
             if (messageTimer > 0f) messageTimer -= dt;
         }
 
@@ -856,7 +856,7 @@ namespace Perimeter.Player
             weaponModel.localRotation = Quaternion.Slerp(weaponModel.localRotation, Quaternion.Euler(targetEuler), dt * lerp);
         }
 
-        private void UpdateLine()
+        private void LateUpdate()
         {
             if (fishingLine == null) return;
 

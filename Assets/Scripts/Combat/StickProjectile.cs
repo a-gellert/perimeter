@@ -58,6 +58,19 @@ namespace Perimeter.Combat
             EnsureTrail();
         }
 
+        public static Vector3 UnobstructedOrigin(Vector3 camera, Vector3 intended)
+        {
+            const int mask = ~((1 << 2) | (1 << 7));
+            Vector3 offset = intended - camera;
+            float distance = offset.magnitude;
+            if (distance <= 0.001f) return camera;
+            Vector3 direction = offset / distance;
+            return Physics.SphereCast(camera, 0.035f, direction, out RaycastHit hit, distance, mask,
+                QueryTriggerInteraction.Ignore)
+                ? camera + direction * Mathf.Max(0f, hit.distance - 0.035f)
+                : intended;
+        }
+
         public void Launch(Vector3 origin, Vector3 direction, float speed, float hitDamage, float gravityScale, GameObject shotBy)
         {
             transform.position = origin;

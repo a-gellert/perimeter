@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Gothic 3 · Environment Kit — каталог моделей</title>
+<style>
+:root{
+  --bg:#0a0e08;
+  --bg2:#0f150c;
+  --panel:#151c10;
+  --panel2:#1c2617;
+  --line:rgba(201,164,92,.20);
+  --line2:rgba(201,164,92,.42);
+  --gold:#c9a45c;
+  --gold2:#e8cb91;
+  --text:#eae4d3;
+  --muted:#9aa38c;
+  --green:#7e9c57;
+  --danger:#c86b4e;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--text);
+  font-family:"Segoe UI",Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(1100px 620px at 12% -10%, rgba(78,108,55,.24), transparent 60%),
+    radial-gradient(900px 520px at 100% 0%, rgba(141,104,47,.12), transparent 60%),
+    var(--bg);
+  min-height:100vh;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.35;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.02) 0 1px, transparent 1px 4px);
+  mix-blend-mode:overlay;
+}
+a{color:var(--gold2);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select{font:inherit}
+button{color:inherit}
+.shell{position:relative;z-index:1}
+.hero{
+  position:relative;
+  min-height:560px;
+  display:flex;
+  align-items:flex-end;
+  background:
+    linear-gradient(90deg, rgba(6,10,5,.96) 0%, rgba(6,10,5,.78) 34%, rgba(6,10,5,.30) 66%, rgba(6,10,5,.55) 100%),
+    linear-gradient(0deg, var(--bg) 0%, transparent 38%),
+    url("hero.webp") center 48% / cover no-repeat;
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  width:min(1280px, calc(100% - 40px));
+  margin:0 auto;
+  padding:84px 0 56px;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  border:1px solid var(--line2);
+  background:rgba(12,17,9,.55);
+  padding:8px 12px;
+  border-radius:999px;
+  backdrop-filter:blur(8px);
+}
+.eyebrow::before{
+  content:"";
+  width:7px;height:7px;border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 14px rgba(201,164,92,.9);
+}
+h1{
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:600;
+  font-size:clamp(42px,6.2vw,78px);
+  line-height:1.02;
+  margin:22px 0 16px;
+  letter-spacing:-.02em;
+  background:linear-gradient(180deg,#f7edd6 0%,#d9bd82 55%,#a98643 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:0 18px 40px rgba(0,0,0,.25);
+}
+.hero p.lead{
+  max-width:720px;
+  margin:0;
+  color:#cfd4c2;
+  font-size:clamp(15px,1.4vw,18px);
+  line-height:1.65;
+}
+.hero p.lead strong{color:var(--gold2);font-weight:600}
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  max-width:780px;
+  margin:28px 0 0;
+}
+.stat{
+  border:1px solid var(--line);
+  background:rgba(12,17,9,.58);
+  border-radius:12px;
+  padding:12px 14px;
+  backdrop-filter:blur(8px);
+}
+.stat b{
+  display:block;
+  font-family:Georgia,serif;
+  font-size:24px;
+  color:var(--gold2);
+  font-weight:600;
+  line-height:1.1;
+}
+.stat span{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid var(--line2);
+  border-radius:10px;
+  padding:11px 16px;
+  background:rgba(22,29,17,.72);
+  color:var(--text);
+  cursor:pointer;
+  transition:transform .18s ease, background .18s ease, border-color .18s ease;
+  font-size:14px;
+}
+.btn:hover{transform:translateY(-1px);background:rgba(36,47,27,.9);border-color:var(--gold);text-decoration:none}
+.btn.primary{background:linear-gradient(180deg,#d5b571,#a9843c);color:#1a160d;border-color:#e3c98f;font-weight:700}
+.btn.primary:hover{background:linear-gradient(180deg,#e4c787,#bb9550)}
+.btn svg{width:16px;height:16px;flex:none}
+
+.toolbar-wrap{
+  position:sticky;
+  top:0;
+  z-index:30;
+  backdrop-filter:blur(16px);
+  background:rgba(9,13,8,.82);
+  border-bottom:1px solid var(--line);
+}
+.toolbar{
+  width:min(1280px, calc(100% - 40px));
+  margin:0 auto;
+  padding:14px 0;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.search{
+  position:relative;
+  flex:1 1 280px;
+  min-width:220px;
+}
+.search svg{
+  position:absolute;
+  left:13px;top:50%;transform:translateY(-50%);
+  width:17px;height:17px;opacity:.55;pointer-events:none;
+}
+.search input{
+  width:100%;
+  border:1px solid var(--line);
+  background:#10160c;
+  color:var(--text);
+  border-radius:10px;
+  padding:11px 14px 11px 40px;
+  outline:none;
+  transition:border-color .18s ease, box-shadow .18s ease;
+}
+.search input::placeholder{color:#6f7966}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.13)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);
+  background:rgba(20,27,15,.75);
+  color:#c8cdbb;
+  border-radius:999px;
+  padding:8px 12px;
+  cursor:pointer;
+  font-size:13px;
+  transition:all .18s ease;
+  white-space:nowrap;
+}
+.chip small{opacity:.55;margin-left:5px;font-size:11px}
+.chip:hover{border-color:var(--line2);color:var(--text)}
+.chip.active{
+  background:linear-gradient(180deg,#d5b571,#a9843c);
+  border-color:#e3c98f;
+  color:#1b170d;
+  font-weight:700;
+}
+.chip.active small{opacity:.7}
+.sort{
+  border:1px solid var(--line);
+  background:#10160c;
+  color:var(--text);
+  border-radius:10px;
+  padding:10px 12px;
+  outline:none;
+  cursor:pointer;
+}
+.sort:focus{border-color:var(--gold)}
+.count{
+  color:var(--muted);
+  font-size:13px;
+  margin-left:auto;
+  white-space:nowrap;
+}
+
+main{width:min(1280px, calc(100% - 40px));margin:0 auto;padding:34px 0 80px}
+.intro{
+  display:grid;
+  grid-template-columns:1.4fr .9fr;
+  gap:28px;
+  align-items:center;
+  margin:4px 0 34px;
+  padding:22px 24px;
+  border:1px solid var(--line);
+  background:linear-gradient(135deg, rgba(27,36,20,.72), rgba(12,17,9,.5));
+  border-radius:var(--radius);
+}
+.intro h2{
+  font-family:Georgia,serif;
+  font-size:clamp(22px,2.4vw,30px);
+  font-weight:600;
+  margin:0 0 8px;
+  color:var(--gold2);
+}
+.intro p{margin:0;color:#bfc5b4;line-height:1.6;font-size:14px}
+.intro p b{color:var(--text);font-weight:600}
+.intro-visual{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  aspect-ratio:16/9;
+  background:#0c1108;
+}
+.intro-visual img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.intro-visual span{
+  position:absolute;left:10px;bottom:10px;
+  background:rgba(5,8,4,.72);
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:5px 8px;
+  font-size:11px;
+  color:#d9d2bf;
+  letter-spacing:.04em;
+}
+.location-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin:0 0 34px;
+}
+.location{
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  aspect-ratio:16/9;
+  background:#0c1108;
+}
+.location img{width:100%;height:100%;object-fit:cover;display:block;opacity:.94}
+.location span{
+  position:absolute;left:10px;bottom:10px;
+  background:rgba(5,8,4,.72);
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:5px 8px;
+  font-size:11px;
+  color:#d9d2bf;
+  letter-spacing:.04em;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(255px,1fr));
+  gap:20px;
+}
+.card{
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  cursor:pointer;
+  transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  outline:none;
+}
+.card:hover,.card:focus-visible{
+  transform:translateY(-5px);
+  border-color:var(--line2);
+  box-shadow:var(--shadow);
+}
+.card:focus-visible{box-shadow:0 0 0 3px rgba(201,164,92,.25), var(--shadow)}
+.thumb{
+  position:relative;
+  aspect-ratio:1/1;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(95,126,70,.24), rgba(6,9,5,0) 62%),
+    linear-gradient(180deg,#1b2416 0%,#0d120a 100%);
+  overflow:hidden;
+}
+.thumb::after{
+  content:"";
+  position:absolute;
+  left:16%;right:16%;bottom:8%;
+  height:10%;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%);
+  filter:blur(4px);
+  opacity:.75;
+  pointer-events:none;
+}
+.thumb img{
+  position:relative;
+  z-index:1;
+  width:100%;height:100%;
+  object-fit:contain;
+  padding:7%;
+  filter:drop-shadow(0 18px 22px rgba(0,0,0,.55));
+  transition:transform .35s ease;
+}
+.card:hover .thumb img{transform:scale(1.045) translateY(-2px)}
+.badge-cat{
+  position:absolute;
+  top:10px;left:10px;
+  z-index:3;
+  font-size:10px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#e7ddc5;
+  background:rgba(7,10,6,.72);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:4px 7px;
+  backdrop-filter:blur(6px);
+}
+.badge-3d{
+  position:absolute;
+  top:10px;right:10px;
+  z-index:3;
+  font-size:10px;
+  letter-spacing:.12em;
+  font-weight:700;
+  color:#19150c;
+  background:linear-gradient(180deg,#dfc48b,#b28d47);
+  border-radius:5px;
+  padding:4px 7px;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+.thumb-name{
+  position:absolute;
+  z-index:3;
+  left:9px;right:9px;bottom:9px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  font-size:11px;
+  letter-spacing:.01em;
+  color:#f5ecd8;
+  background:rgba(6,9,5,.82);
+  border:1px solid rgba(201,164,92,.40);
+  border-radius:6px;
+  padding:6px 8px;
+  backdrop-filter:blur(6px);
+}
+.card-body{padding:13px 14px 15px}
+.card-body h3{
+  margin:0 0 5px;
+  font-family:Georgia,serif;
+  font-size:19px;
+  font-weight:600;
+  color:#f1ead8;
+  line-height:1.2;
+}
+.card-body .desc{
+  margin:0 0 11px;
+  color:#aeb6a0;
+  font-size:12.5px;
+  line-height:1.45;
+  min-height:36px;
+}
+.mini-stats{display:flex;gap:6px;flex-wrap:wrap}
+.pill{
+  font-size:10.5px;
+  color:#b9c0aa;
+  border:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.035);
+  border-radius:999px;
+  padding:3px 7px;
+  white-space:nowrap;
+}
+.pill b{color:#e3d7bd;font-weight:600}
+.empty{
+  grid-column:1/-1;
+  padding:70px 20px;
+  text-align:center;
+  border:1px dashed var(--line);
+  border-radius:var(--radius);
+  color:var(--muted);
+}
+.file-warning{
+  margin:0 0 24px;
+  padding:13px 16px;
+  border:1px solid rgba(201,164,92,.45);
+  border-radius:12px;
+  background:linear-gradient(135deg, rgba(70,58,28,.35), rgba(30,38,20,.35));
+  color:#d9d2bf;
+  font-size:13px;
+  line-height:1.55;
+}
+.file-warning b{color:var(--gold2)}
+.file-warning code{font-family:ui-monospace,Consolas,monospace;color:#f0e4c8;font-size:12px}
+
+footer{
+  border-top:1px solid var(--line);
+  background:rgba(7,10,6,.72);
+  position:relative;
+  z-index:1;
+}
+.footer-inner{
+  width:min(1280px, calc(100% - 40px));
+  margin:0 auto;
+  padding:34px 0;
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  color:#aeb6a0;
+  font-size:13px;
+  line-height:1.65;
+}
+.footer-inner b{color:var(--gold2)}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{color:#c9d0bb}
+.footer-links a:hover{color:var(--gold2)}
+
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(3,5,3,.82);
+  backdrop-filter:blur(12px);
+}
+.modal.open{display:flex}
+.modal-card{
+  width:min(1120px,100%);
+  max-height:min(92vh,900px);
+  overflow:auto;
+  border:1px solid var(--line2);
+  border-radius:20px;
+  background:
+    radial-gradient(900px 400px at 20% 0%, rgba(65,90,45,.18), transparent 60%),
+    linear-gradient(180deg,#1b2416,#0d120a);
+  box-shadow:0 40px 120px rgba(0,0,0,.7);
+  position:relative;
+}
+.modal-close{
+  position:absolute;
+  top:12px;right:12px;
+  z-index:5;
+  width:38px;height:38px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:rgba(7,10,6,.72);
+  color:#e8dfcc;
+  font-size:20px;
+  cursor:pointer;
+  display:grid;place-items:center;
+  transition:all .18s ease;
+}
+.modal-close:hover{border-color:var(--gold);background:rgba(32,42,25,.9)}
+.modal-grid{display:grid;grid-template-columns:1.02fr .98fr;min-height:420px}
+.modal-art{
+  position:relative;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(95,126,70,.28), rgba(5,8,4,0) 65%),
+    linear-gradient(180deg,#1f2a18,#0b1008);
+  min-height:460px;
+  overflow:hidden;
+}
+#modal-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:34px;
+  filter:drop-shadow(0 26px 30px rgba(0,0,0,.6));
+  z-index:0;
+  opacity:.96;
+}
+#modal-viewer{
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:min(58vh,560px);
+  min-height:420px;
+  background:transparent;
+  --poster-color:transparent;
+}
+.viewer-name{
+  position:absolute;
+  z-index:4;
+  left:14px;
+  top:14px;
+  max-width:calc(100% - 90px);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:10.5px;
+  color:#f5ecd8;
+  background:rgba(5,8,4,.72);
+  border:1px solid rgba(201,164,92,.4);
+  border-radius:6px;
+  padding:5px 8px;
+  backdrop-filter:blur(6px);
+}
+.viewer-hint{
+  position:absolute;
+  z-index:4;
+  left:50%;
+  bottom:12px;
+  transform:translateX(-50%);
+  white-space:nowrap;
+  font-size:11px;
+  letter-spacing:.03em;
+  color:#cfd6c0;
+  background:rgba(5,8,4,.66);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:999px;
+  padding:5px 11px;
+  backdrop-filter:blur(6px);
+}
+
+.modal-info{padding:36px 34px 34px}
+.modal-info .cat{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.modal-info h2{
+  margin:7px 0 12px;
+  font-family:Georgia,serif;
+  font-weight:600;
+  font-size:clamp(27px,3vw,40px);
+  line-height:1.08;
+  color:#f4ecd9;
+}
+.modal-info .tech{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:0 0 16px;
+}
+.modal-info .tech code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:12px;
+  color:#f0e4c8;
+  background:rgba(0,0,0,.35);
+  border:1px solid rgba(201,164,92,.32);
+  border-radius:6px;
+  padding:5px 8px;
+}
+.copy-btn{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.035);
+  color:#cbd2bd;
+  border-radius:6px;
+  padding:5px 9px;
+  font-size:11px;
+  cursor:pointer;
+}
+.copy-btn:hover{border-color:var(--gold);color:var(--gold2)}
+.modal-info .desc{color:#b8c0aa;line-height:1.65;font-size:14px;margin:0 0 20px}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
+.spec{
+  border:1px solid rgba(255,255,255,.06);
+  background:rgba(255,255,255,.025);
+  border-radius:9px;
+  padding:9px 11px;
+}
+.spec span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#818b73;margin-bottom:3px}
+.spec b{font-size:13px;color:#e7ddc7;font-weight:600}
+.materials-title{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#818b73;margin:0 0 7px}
+.materials{display:flex;gap:6px;flex-wrap:wrap}
+.mat{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:10px;
+  color:#b9c3a8;
+  border:1px solid rgba(255,255,255,.07);
+  background:rgba(0,0,0,.22);
+  border-radius:5px;
+  padding:4px 6px;
+}
+
+@media (max-width: 900px){
+  .hero{min-height:500px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .intro{grid-template-columns:1fr}
+  .intro-visual{max-width:520px}
+  .location-row{grid-template-columns:1fr}
+  .modal-grid{grid-template-columns:1fr}
+  .modal-art{min-height:360px}
+  #modal-viewer{height:min(50vh,460px);min-height:340px}
+}
+@media (max-width: 620px){
+  .hero-inner{padding:64px 0 40px}
+  .toolbar,.hero-inner,main,.footer-inner{width:calc(100% - 24px)}
+  .count{width:100%;margin-left:0}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .modal{padding:10px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Gothic 3 · Environment Kit</div>
+      <h1>Каталог моделей</h1>
+      <p class="lead">
+        Полный мидполи-комплект окружения: деревья, кусты, камни, скалы, пещеры,
+        шахты, деревня, интерьеры, оружие и снасти.
+        <strong>Имя каждой модели подписано прямо на 3D-превью</strong> — скажи, какую исправить.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><b>100</b><span>моделей</span></div>
+        <div class="stat"><b>55 713</b><span>полигонов</span></div>
+        <div class="stat"><b>57 821</b><span>вершин</span></div>
+        <div class="stat"><b>9</b><span>категорий</span></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#catalog">Смотреть модели</a>
+        <a class="btn" href="../Gothic3_Environment_Kit.blend">Открыть .blend</a>
+        <a class="btn" href="../ENVIRONMENT_KIT.md">Манифест</a>
+        <a class="btn" href="../Exports/EnvironmentPack/">FBX-экспорт</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar-wrap">
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Поиск: дуб, скала, G3_Tree_Oak..." autocomplete="off">
+      </div>
+      <div class="chips" id="chips"></div>
+      <select class="sort" id="sort" aria-label="Сортировка">
+        <option value="category">По категориям</option>
+        <option value="name">По имени</option>
+        <option value="faces">По полигонам</option>
+        <option value="height">По высоте</option>
+      </select>
+      <div class="count" id="count"></div>
+    </div>
+  </div>
+
+  <main id="catalog">
+    <div class="file-warning" id="file-warning" hidden>
+      Для вращения 3D-моделей нужен локальный сервер: запусти <code>start_catalog.bat</code>
+      (или <code>python serve.py</code>) в папке <b>Catalog</b> и открой
+      <code>http://127.0.0.1:8765/Catalog/index.html</code>. Статичные превью работают и без него.
+    </div>
+    <section class="intro">
+      <div>
+        <h2>Как смотреть</h2>
+        <p>
+          Каждая карточка — отдельная 3D-модель с подписанным техническим именем.
+          Нажми на карточку, чтобы открыть крупный план, размеры, полигонаж и материалы.
+          В разговоре можешь называть модель по имени — например, <b>G3_Tree_Oak_Large_01</b>.
+        </p>
+      </div>
+      <div class="intro-visual">
+        <img src="camp.webp" alt="Лагерь в лесу — пример сборки из комплекта" loading="lazy" decoding="async">
+        <span>Диорама из этих же ассетов</span>
+      </div>
+    </section>
+
+    <section class="location-row">
+      <div class="location">
+        <img src="village.webp" alt="Деревня: частокол, длинный дом, башня, руины и интерьер" loading="lazy" decoding="async">
+        <span>Деревня: частокол, дом, башня, руины и интерьер</span>
+      </div>
+      <div class="location">
+        <img src="caves.webp" alt="Вход в пещеру в скальном массиве" loading="lazy" decoding="async">
+        <span>Вход в пещеру в скальном массиве</span>
+      </div>
+    </section>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <b>Gothic 3 · Environment Kit</b><br>
+        1 единица = 1 метр · origin в центре основания · +Z вверх · листва через alpha-карты.
+      </div>
+      <div class="footer-links">
+        <a href="../Gothic3_Environment_Kit.blend">.blend</a>
+        <a href="../ENVIRONMENT_KIT.md">манифест</a>
+        <a href="../Exports/EnvironmentPack/">FBX</a>
+        <a href="../Exports/EnvironmentPack/EnvironmentKit_Diorama.png">превью диорамы</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <button class="modal-close" id="modal-close" aria-label="Закрыть">×</button>
+    <div class="modal-grid">
+      <div class="modal-art">
+        <img id="modal-img" alt="">
+        <model-viewer id="modal-viewer" camera-controls auto-rotate
+                      rotation-per-second="24deg" shadow-intensity="0.7"
+                      environment-image="neutral" exposure="1.0" loading="eager"
+                      interaction-prompt="auto" touch-action="pan-y"></model-viewer>
+        <div class="viewer-name" id="viewer-name"></div>
+        <div class="viewer-hint">Крути мышью / пальцем · колесо — зум</div>
+      </div>
+      <div class="modal-info">
+        <div class="cat" id="modal-cat"></div>
+        <h2 id="modal-title"></h2>
+        <div class="tech">
+          <code id="modal-name"></code>
+          <button class="copy-btn" id="copy-btn">Скопировать имя</button>
+        </div>
+        <p class="desc" id="modal-desc"></p>
+        <div class="spec-grid">
+          <div class="spec"><span>Размер</span><b id="modal-dims"></b></div>
+          <div class="spec"><span>Полигоны</span><b id="modal-faces"></b></div>
+          <div class="spec"><span>Вершины</span><b id="modal-verts"></b></div>
+          <div class="spec"><span>Высота</span><b id="modal-height"></b></div>
+        </div>
+        <div class="materials-title">Материалы</div>
+        <div class="materials" id="modal-materials"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/model-viewer-umd.js"></script>
+<script>
+const ASSETS = [{"name": "G3_Tree_Oak_Large_01", "category": "trees", "faces": 493, "verts": 1038, "dims": [12.48, 11.6, 14.22], "materials": ["G3_Bark", "G3_ENV_Leaf_Oak"], "thumb": "thumbs/G3_Tree_Oak_Large_01.webp", "title": "Крупный дуб", "description": "Крупный дуб с широкой кроной, массивным стволом и корнями.", "category_label": "Деревья", "category_order": 0, "display_order": 0, "height": 14.22}, {"name": "G3_Tree_Pine_Tall_01", "category": "trees", "faces": 1548, "verts": 3531, "dims": [8.62, 8.45, 18.12], "materials": ["G3_Bark", "G3_ENV_PineNeedles"], "thumb": "thumbs/G3_Tree_Pine_Tall_01.webp", "title": "Высокая сосна", "description": "Высокая сосна с неправильными ярусами и пучками хвои.", "category_label": "Деревья", "category_order": 0, "display_order": 1, "height": 18.12}, {"name": "G3_Tree_Birch_01", "category": "trees", "faces": 463, "verts": 984, "dims": [7.91, 7.18, 11.05], "materials": ["G3_ENV_BirchBark", "G3_ENV_Leaf_Birch"], "thumb": "thumbs/G3_Tree_Birch_01.webp", "title": "Берёза", "description": "Берёза с белой корой и воздушной кроной.", "category_label": "Деревья", "category_order": 0, "display_order": 2, "height": 11.05}, {"name": "G3_Tree_Beech_01", "category": "trees", "faces": 437, "verts": 903, "dims": [8.7, 8.85, 9.55], "materials": ["G3_Bark", "G3_ENV_Leaf_Birch"], "thumb": "thumbs/G3_Tree_Beech_01.webp", "title": "Бук", "description": "Бук с округлой кроной и светлой листвой.", "category_label": "Деревья", "category_order": 0, "display_order": 3, "height": 9.55}, {"name": "G3_Tree_Willow_01", "category": "trees", "faces": 483, "verts": 998, "dims": [8.83, 8.65, 8.42], "materials": ["G3_Bark", "G3_ENV_Leaf_Birch"], "thumb": "thumbs/G3_Tree_Willow_01.webp", "title": "Ива", "description": "Ива с поникшими ветвями для сырых низин.", "category_label": "Деревья", "category_order": 0, "display_order": 4, "height": 8.42}, {"name": "G3_Tree_Oak_Young_01", "category": "trees", "faces": 387, "verts": 792, "dims": [7.79, 8.02, 8.09], "materials": ["G3_Bark", "G3_ENV_Leaf_Oak"], "thumb": "thumbs/G3_Tree_Oak_Young_01.webp", "title": "Молодой дуб", "description": "Молодой дуб для подлеска и опушек.", "category_label": "Деревья", "category_order": 0, "display_order": 5, "height": 8.09}, {"name": "G3_Tree_Pine_Young_01", "category": "trees", "faces": 1222, "verts": 2759, "dims": [5.44, 5.02, 11.07], "materials": ["G3_Bark", "G3_ENV_PineNeedles"], "thumb": "thumbs/G3_Tree_Pine_Young_01.webp", "title": "Молодая сосна", "description": "Молодая сосна с густой неправильной хвоей.", "category_label": "Деревья", "category_order": 0, "display_order": 6, "height": 11.07}, {"name": "G3_Tree_Dead_01", "category": "trees", "faces": 541, "verts": 677, "dims": [6.36, 6.58, 6.8], "materials": ["G3_ENV_DarkBark"], "thumb": "thumbs/G3_Tree_Dead_01.webp", "title": "Сухое дерево", "description": "Сухое дерево с изогнутыми ветвями.", "category_label": "Деревья", "category_order": 0, "display_order": 7, "height": 6.8}, {"name": "G3_Tree_Dead_Broken_01", "category": "trees", "faces": 206, "verts": 257, "dims": [2.79, 2.48, 4.39], "materials": ["G3_ENV_DarkBark"], "thumb": "thumbs/G3_Tree_Dead_Broken_01.webp", "title": "Сломанный ствол", "description": "Сломанный сухой ствол для бурелома.", "category_label": "Деревья", "category_order": 0, "display_order": 8, "height": 4.39}, {"name": "G3_Bush_Forest_01", "category": "bushes", "faces": 112, "verts": 252, "dims": [2.45, 2.18, 2.16], "materials": ["G3_Bark", "G3_ENV_Leaf_Bush", "G3_ENV_Berry", "G3_ENV_Flower"], "thumb": "thumbs/G3_Bush_Forest_01.webp", "title": "Лесной куст", "description": "Плотный лесной куст с тёмной листвой.", "category_label": "Кусты и трава", "category_order": 1, "display_order": 9, "height": 2.16}, {"name": "G3_Bush_Berry_01", "category": "bushes", "faces": 432, "verts": 444, "dims": [1.96, 2.16, 1.96], "materials": ["G3_Bark", "G3_ENV_Leaf_Berry", "G3_ENV_Berry", "G3_ENV_Flower"], "thumb": "thumbs/G3_Bush_Berry_01.webp", "title": "Ягодный куст", "description": "Куст с мелкими ягодами и густой листвой.", "category_label": "Кусты и трава", "category_order": 1, "display_order": 10, "height": 1.96}, {"name": "G3_Bush_Flower_01", "category": "bushes", "faces": 632, "verts": 564, "dims": [1.78, 2.1, 1.41], "materials": ["G3_Bark", "G3_ENV_Leaf_Bush", "G3_ENV_Berry", "G3_ENV_Flower"], "thumb": "thumbs/G3_Bush_Flower_01.webp", "title": "Цветущий куст", "description": "Цветущий куст со светлыми цветами.", "category_label": "Кусты и трава", "category_order": 1, "display_order": 11, "height": 1.41}, {"name": "G3_Bush_Dry_01", "category": "bushes", "faces": 192, "verts": 292, "dims": [1.72, 2.32, 1.48], "materials": ["G3_Bark", "G3_ENV_Leaf_Dry", "G3_ENV_Berry", "G3_ENV_Flower"], "thumb": "thumbs/G3_Bush_Dry_01.webp", "title": "Сухой куст", "description": "Сухой колючий куст для опушек и пустошей.", "category_label": "Кусты и трава", "category_order": 1, "display_order": 12, "height": 1.48}, {"name": "G3_Bush_Forest_02", "category": "bushes", "faces": 112, "verts": 252, "dims": [1.52, 1.72, 1.52], "materials": ["G3_Bark", "G3_ENV_Leaf_Bush", "G3_ENV_Berry", "G3_ENV_Flower"], "thumb": "thumbs/G3_Bush_Forest_02.webp", "title": "Малый лесной куст", "description": "Малый лесной куст для заполнения подлеска.", "category_label": "Кусты и трава", "category_order": 1, "display_order": 13, "height": 1.52}, {"name": "G3_Plant_Fern_01", "category": "bushes", "faces": 16, "verts": 46, "dims": [1.2, 1.25, 1.04], "materials": ["G3_ENV_Fern", "G3_Bark"], "thumb": "thumbs/G3_Plant_Fern_01.webp", "title": "Папоротник", "description": "Папоротник для тенистых и влажных мест.", "category_label": "Кусты и трава", "category_order": 1, "display_order": 14, "height": 1.04}, {"name": "G3_Plant_Grass_01", "category": "bushes", "faces": 4, "verts": 16, "dims": [0.72, 0.72, 0.55], "materials": ["G3_ENV_Grass"], "thumb": "thumbs/G3_Plant_Grass_01.webp", "title": "Трава", "description": "Пучок зелёной травы для быстрого заполнения земли.", "category_label": "Кусты и трава", "category_order": 1, "display_order": 15, "height": 0.55}, {"name": "G3_Plant_Grass_Dry_01", "category": "bushes", "faces": 4, "verts": 16, "dims": [0.72, 0.72, 0.55], "materials": ["G3_ENV_Grass_Dry"], "thumb": "thumbs/G3_Plant_Grass_Dry_01.webp", "title": "Сухая трава", "description": "Пучок сухой травы для осенних и степных зон.", "category_label": "Кусты и трава", "category_order": 1, "display_order": 16, "height": 0.55}, {"name": "G3_Plant_Reed_01", "category": "bushes", "faces": 239, "verts": 200, "dims": [0.9, 0.88, 1.86], "materials": ["G3_ENV_Grass", "G3_Bark", "G3_ENV_Grass_Dry"], "thumb": "thumbs/G3_Plant_Reed_01.webp", "title": "Камыш", "description": "Камыш для берегов, болот и мелководья.", "category_label": "Кусты и трава", "category_order": 1, "display_order": 17, "height": 1.86}, {"name": "G3_Plant_Wheat_01", "category": "bushes", "faces": 5, "verts": 20, "dims": [0.95, 0.9, 1.15], "materials": ["G3_ENV_Wheat"], "thumb": "thumbs/G3_Plant_Wheat_01.webp", "title": "Пшеница", "description": "Плотный пучок спелой пшеницы на alpha-картах.", "category_label": "Кусты и трава", "category_order": 1, "display_order": 18, "height": 1.15}, {"name": "G3_Boulder_Large_01", "category": "rocks", "faces": 480, "verts": 246, "dims": [6.6, 6.23, 3.79], "materials": ["G3_ENV_Rock", "G3_ENV_Moss"], "thumb": "thumbs/G3_Boulder_Large_01.webp", "title": "Крупный валун", "description": "Крупный валун с камнями-спутниками и мхом на вершине.", "category_label": "Камни", "category_order": 2, "display_order": 19, "height": 3.79}, {"name": "G3_Boulder_Medium_01", "category": "rocks", "faces": 400, "verts": 204, "dims": [3.26, 3.23, 2.06], "materials": ["G3_ENV_Rock", "G3_ENV_Moss"], "thumb": "thumbs/G3_Boulder_Medium_01.webp", "title": "Средний валун", "description": "Средний гранёный валун для лесных завалов.", "category_label": "Камни", "category_order": 2, "display_order": 20, "height": 2.06}, {"name": "G3_Rock_Small_01", "category": "rocks", "faces": 400, "verts": 204, "dims": [1.07, 1.49, 0.9], "materials": ["G3_ENV_Rock", "G3_ENV_Moss"], "thumb": "thumbs/G3_Rock_Small_01.webp", "title": "Малый камень", "description": "Малый камень, покрытый мхом.", "category_label": "Камни", "category_order": 2, "display_order": 21, "height": 0.9}, {"name": "G3_Rock_Small_02", "category": "rocks", "faces": 320, "verts": 162, "dims": [1.58, 2.03, 1.19], "materials": ["G3_ENV_Rock", "G3_ENV_Moss"], "thumb": "thumbs/G3_Rock_Small_02.webp", "title": "Камень", "description": "Камень среднего размера для лесной подстилки.", "category_label": "Камни", "category_order": 2, "display_order": 22, "height": 1.19}, {"name": "G3_Rock_Pile_01", "category": "rocks", "faces": 560, "verts": 294, "dims": [2.24, 2.85, 1.09], "materials": ["G3_ENV_Rock", "G3_ENV_Moss"], "thumb": "thumbs/G3_Rock_Pile_01.webp", "title": "Нагромождение камней", "description": "Нагромождение камней для завалов и осыпей.", "category_label": "Камни", "category_order": 2, "display_order": 23, "height": 1.09}, {"name": "G3_Rock_Flat_01", "category": "rocks", "faces": 400, "verts": 204, "dims": [3.85, 3.01, 0.91], "materials": ["G3_ENV_Rock", "G3_ENV_Moss"], "thumb": "thumbs/G3_Rock_Flat_01.webp", "title": "Плоская скала", "description": "Плоская скальная плита для троп и уступов.", "category_label": "Камни", "category_order": 2, "display_order": 24, "height": 0.91}, {"name": "G3_Cliff_Wall_01", "category": "cliffs", "faces": 2800, "verts": 1422, "dims": [17.88, 6.42, 11.75], "materials": ["G3_ENV_Rock", "G3_ENV_Moss"], "thumb": "thumbs/G3_Cliff_Wall_01.webp", "title": "Скальная стена", "description": "Протяжённая скальная стена для горных гряд.", "category_label": "Скалы", "category_order": 3, "display_order": 25, "height": 11.75}, {"name": "G3_Cliff_Spire_01", "category": "cliffs", "faces": 1840, "verts": 936, "dims": [5.41, 6.27, 11.22], "materials": ["G3_ENV_Rock", "G3_ENV_Moss"], "thumb": "thumbs/G3_Cliff_Spire_01.webp", "title": "Скальный шпиль", "description": "Высокий скальный шпиль с мшистыми уступами.", "category_label": "Скалы", "category_order": 3, "display_order": 26, "height": 11.22}, {"name": "G3_Cliff_Arch_01", "category": "cliffs", "faces": 1680, "verts": 852, "dims": [8.69, 7.0, 7.64], "materials": ["G3_ENV_Rock", "G3_ENV_Moss"], "thumb": "thumbs/G3_Cliff_Arch_01.webp", "title": "Скальная арка", "description": "Скальная арка-ориентир для входа в ущелье.", "category_label": "Скалы", "category_order": 3, "display_order": 27, "height": 7.64}, {"name": "G3_Cave_Entrance_01", "category": "caves", "faces": 1808, "verts": 964, "dims": [8.86, 5.55, 5.31], "materials": ["G3_ENV_CaveRock", "G3_ENV_CaveRockDark", "G3_ENV_CaveDark", "G3_ENV_Moss", "G3_ENV_Rock"], "thumb": "thumbs/G3_Cave_Entrance_01.webp", "title": "Вход в пещеру", "description": "Вход в пещеру в скальной массе: тёмный проход, каменный пол и обломки у входа.", "category_label": "Пещеры", "category_order": 4, "display_order": 28, "height": 5.31}, {"name": "G3_Cave_Mine_Entrance_01", "category": "caves", "faces": 1880, "verts": 1212, "dims": [9.45, 7.09, 6.69], "materials": ["G3_ENV_CaveRock", "G3_ENV_CaveDark", "G3_Wood_Dark", "G3_Wood_Planks", "G3_Iron_Rusty", "G3_ENV_Rock", "G3_ENV_Moss", "G3_ENV_Crystal"], "thumb": "thumbs/G3_Cave_Mine_Entrance_01.webp", "title": "Вход в шахту", "description": "Вход в шахту с деревянной крепью, рельсами, вагонеткой и рудой.", "category_label": "Пещеры", "category_order": 4, "display_order": 29, "height": 6.69}, {"name": "G3_Cave_Chamber_01", "category": "caves", "faces": 3296, "verts": 2210, "dims": [10.86, 6.95, 9.35], "materials": ["G3_ENV_CaveRock", "G3_ENV_CaveRockDark", "G3_ENV_CaveDark", "G3_ENV_Moss", "G3_ENV_Rock", "G3_ENV_Water", "G3_ENV_Crystal"], "thumb": "thumbs/G3_Cave_Chamber_01.webp", "title": "Пещерный зал", "description": "Пещерный зал с озерцом, сталагмитами, сталактитами и кристаллами.", "category_label": "Пещеры", "category_order": 4, "display_order": 30, "height": 9.35}, {"name": "G3_Cave_Tunnel_01", "category": "caves", "faces": 502, "verts": 314, "dims": [7.43, 4.8, 6.27], "materials": ["G3_ENV_CaveRock", "G3_ENV_CaveRockDark", "G3_ENV_CaveDark", "G3_ENV_Moss"], "thumb": "thumbs/G3_Cave_Tunnel_01.webp", "title": "Пещерный тоннель", "description": "Модульный пещерный тоннель с настоящим сквозным проходом и каменным полом.", "category_label": "Пещеры", "category_order": 4, "display_order": 31, "height": 6.27}, {"name": "G3_Cave_Mine_Support_01", "category": "caves", "faces": 78, "verts": 104, "dims": [2.78, 0.63, 2.91], "materials": ["G3_Wood_Dark", "G3_Wood_Planks", "G3_Stone", "G3_ENV_Moss"], "thumb": "thumbs/G3_Cave_Mine_Support_01.webp", "title": "Крепь шахты", "description": "Деревянная крепь шахты со стойками, перекладиной и раскосами.", "category_label": "Пещеры", "category_order": 4, "display_order": 32, "height": 2.91}, {"name": "G3_Cave_Stalagmites_01", "category": "caves", "faces": 144, "verts": 138, "dims": [2.15, 2.19, 1.6], "materials": ["G3_ENV_CaveRock", "G3_ENV_CaveRockDark"], "thumb": "thumbs/G3_Cave_Stalagmites_01.webp", "title": "Сталагмиты", "description": "Кластер сталагмитов для пещер, гротов и подземелий.", "category_label": "Пещеры", "category_order": 4, "display_order": 33, "height": 1.6}, {"name": "G3_Cave_Crystals_01", "category": "caves", "faces": 258, "verts": 216, "dims": [1.74, 1.63, 1.05], "materials": ["G3_ENV_CaveRock", "G3_ENV_Crystal", "G3_ENV_Rock"], "thumb": "thumbs/G3_Cave_Crystals_01.webp", "title": "Кристаллы в породе", "description": "Кристаллический выход в породе с тёплым свечением.", "category_label": "Пещеры", "category_order": 4, "display_order": 34, "height": 1.05}, {"name": "G3_Cliff_Overhang_01", "category": "caves", "faces": 3920, "verts": 2004, "dims": [12.31, 7.29, 14.45], "materials": ["G3_ENV_Rock", "G3_ENV_Moss"], "thumb": "thumbs/G3_Cliff_Overhang_01.webp", "title": "Скальный навес", "description": "Скальный навес с опорным столбом и обломками у основания.", "category_label": "Пещеры", "category_order": 4, "display_order": 35, "height": 14.45}, {"name": "G3_Cliff_Corner_01", "category": "caves", "faces": 2880, "verts": 1470, "dims": [9.51, 8.76, 14.02], "materials": ["G3_ENV_Rock", "G3_ENV_Moss"], "thumb": "thumbs/G3_Cliff_Corner_01.webp", "title": "Скала — угол", "description": "Угловая скальная гряда для ущелий и скальных стен.", "category_label": "Пещеры", "category_order": 4, "display_order": 36, "height": 14.02}, {"name": "G3_Cliff_Stairs_01", "category": "caves", "faces": 1020, "verts": 584, "dims": [5.32, 7.61, 5.93], "materials": ["G3_ENV_Rock", "G3_ENV_Moss"], "thumb": "thumbs/G3_Cliff_Stairs_01.webp", "title": "Скальная лестница", "description": "Вырубленная в скале лестница с каменными ступенями и бортами.", "category_label": "Пещеры", "category_order": 4, "display_order": 37, "height": 5.93}, {"name": "G3_Build_Lodge_01", "category": "buildings", "faces": 1616, "verts": 2080, "dims": [9.51, 6.15, 6.4], "materials": ["G3_ENV_Plaster", "G3_Wood_Dark", "G3_Stone", "G3_ENV_Moss", "G3_ENV_RoofShingles", "G3_ENV_WindowDark", "G3_Wood_Planks", "G3_Iron_Rusty"], "thumb": "thumbs/G3_Build_Lodge_01.webp", "title": "Длинный дом", "description": "Длинный дом с каменным цоколем, фахверком, двускатной крышей и трубой.", "category_label": "Постройки", "category_order": 5, "display_order": 38, "height": 6.4}, {"name": "G3_Build_Hut_01", "category": "buildings", "faces": 884, "verts": 1104, "dims": [5.77, 4.71, 4.94], "materials": ["G3_ENV_Plaster", "G3_Wood_Dark", "G3_Stone", "G3_ENV_Moss", "G3_Thatch", "G3_ENV_WindowDark"], "thumb": "thumbs/G3_Build_Hut_01.webp", "title": "Хижина", "description": "Небольшая хижина с фахверком, соломенной крышей, дверью и окном.", "category_label": "Постройки", "category_order": 5, "display_order": 39, "height": 4.94}, {"name": "G3_Build_Shed_01", "category": "buildings", "faces": 312, "verts": 440, "dims": [3.75, 3.11, 2.64], "materials": ["G3_Wood_Planks", "G3_Wood_Dark", "G3_ENV_RoofShingles", "G3_Stone"], "thumb": "thumbs/G3_Build_Shed_01.webp", "title": "Навес-сарай", "description": "Открытый навес с односкатной крышей, поленницей и верстаком.", "category_label": "Постройки", "category_order": 5, "display_order": 40, "height": 2.64}, {"name": "G3_Build_Palisade_Gate_01", "category": "buildings", "faces": 896, "verts": 1216, "dims": [8.59, 2.15, 4.38], "materials": ["G3_Wood_Dark", "G3_Wood_Planks", "G3_Iron_Rusty", "G3_ENV_RoofShingles", "G3_Stone"], "thumb": "thumbs/G3_Build_Palisade_Gate_01.webp", "title": "Ворота частокола", "description": "Ворота с двумя створками, железными кольцами и навесом.", "category_label": "Постройки", "category_order": 5, "display_order": 41, "height": 4.38}, {"name": "G3_Build_Palisade_Straight_01", "category": "buildings", "faces": 348, "verts": 476, "dims": [4.41, 0.5, 2.89], "materials": ["G3_Wood_Dark", "G3_Wood_Planks"], "thumb": "thumbs/G3_Build_Palisade_Straight_01.webp", "title": "Частокол — секция", "description": "Секция частокола из заострённых брёвен с поперечинами.", "category_label": "Постройки", "category_order": 5, "display_order": 42, "height": 2.89}, {"name": "G3_Build_Palisade_Corner_01", "category": "buildings", "faces": 509, "verts": 699, "dims": [3.27, 3.29, 3.3], "materials": ["G3_Wood_Dark", "G3_Wood_Planks"], "thumb": "thumbs/G3_Build_Palisade_Corner_01.webp", "title": "Частокол — угол", "description": "Угловая секция частокола с усиленным угловым столбом.", "category_label": "Постройки", "category_order": 5, "display_order": 43, "height": 3.3}, {"name": "G3_Build_Watchtower_01", "category": "buildings", "faces": 645, "verts": 890, "dims": [5.03, 4.15, 7.73], "materials": ["G3_Wood_Dark", "G3_Wood_Planks", "G3_Iron_Rusty", "G3_ENV_RoofShingles"], "thumb": "thumbs/G3_Build_Watchtower_01.webp", "title": "Сторожевая башня", "description": "Сторожевая башня на четырёх опорах с настилом, перилами, лестницей и крышей.", "category_label": "Постройки", "category_order": 5, "display_order": 44, "height": 7.73}, {"name": "G3_Build_Walkway_01", "category": "buildings", "faces": 240, "verts": 320, "dims": [3.84, 1.62, 3.18], "materials": ["G3_Wood_Dark", "G3_Wood_Planks", "G3_Iron_Rusty"], "thumb": "thumbs/G3_Build_Walkway_01.webp", "title": "Настил на стене", "description": "Поднятый деревянный настил с перилами для стены или перехода.", "category_label": "Постройки", "category_order": 5, "display_order": 45, "height": 3.18}, {"name": "G3_Build_Stairs_01", "category": "buildings", "faces": 144, "verts": 192, "dims": [1.56, 3.12, 3.31], "materials": ["G3_Wood_Planks", "G3_Wood_Dark", "G3_Iron_Rusty"], "thumb": "thumbs/G3_Build_Stairs_01.webp", "title": "Деревянные ступени", "description": "Деревянные ступени со стрингерами и поручнем.", "category_label": "Постройки", "category_order": 5, "display_order": 46, "height": 3.31}, {"name": "G3_Build_RuinTower_01", "category": "buildings", "faces": 2150, "verts": 2191, "dims": [5.77, 6.38, 6.38], "materials": ["G3_Stone", "G3_ENV_Moss", "G3_ENV_Rock", "G3_ENV_CaveDark"], "thumb": "thumbs/G3_Build_RuinTower_01.webp", "title": "Руинная башня", "description": "Круглая каменная башня с проломами, бойницами и обрушенным верхом.", "category_label": "Постройки", "category_order": 5, "display_order": 47, "height": 6.38}, {"name": "G3_Build_RuinWall_01", "category": "buildings", "faces": 1138, "verts": 912, "dims": [6.55, 2.44, 4.13], "materials": ["G3_Stone", "G3_ENV_Moss", "G3_ENV_Rock"], "thumb": "thumbs/G3_Build_RuinWall_01.webp", "title": "Руинная арка", "description": "Руинная стена с полуциркульной аркой, замковым камнем и осыпью.", "category_label": "Постройки", "category_order": 5, "display_order": 48, "height": 4.13}, {"name": "G3_Build_Interior_Room_01", "category": "buildings", "faces": 856, "verts": 1156, "dims": [5.9, 4.43, 3.22], "materials": ["G3_Stone", "G3_Wood_Dark", "G3_ENV_Plaster", "G3_Wood_Planks", "G3_ENV_Canvas", "G3_ENV_WindowDark", "G3_Iron_Rusty", "G3_ENV_Ember", "G3_Leather_Rope", "G3_ENV_Moss"], "thumb": "thumbs/G3_Build_Interior_Room_01.webp", "title": "Интерьер — комната", "description": "Разрез комнаты: каменный пол, фахверковые стены, камин, стол и кровать.", "category_label": "Постройки", "category_order": 5, "display_order": 49, "height": 3.22}, {"name": "G3_Build_Interior_Wall_01", "category": "buildings", "faces": 246, "verts": 320, "dims": [3.8, 1.14, 2.71], "materials": ["G3_ENV_Plaster", "G3_Wood_Dark", "G3_Iron_Rusty", "G3_Stone"], "thumb": "thumbs/G3_Build_Interior_Wall_01.webp", "title": "Интерьерная стена", "description": "Модульная стена с дверным проёмом, фахверком и приоткрытой дверью.", "category_label": "Постройки", "category_order": 5, "display_order": 50, "height": 2.71}, {"name": "G3_Build_Fireplace_01", "category": "buildings", "faces": 230, "verts": 252, "dims": [2.59, 1.45, 3.23], "materials": ["G3_Stone", "G3_ENV_CaveDark", "G3_ENV_Ember", "G3_ENV_Moss"], "thumb": "thumbs/G3_Build_Fireplace_01.webp", "title": "Каменный камин", "description": "Каменный камин с топкой, дымоходом и тлеющими углями.", "category_label": "Постройки", "category_order": 5, "display_order": 51, "height": 3.23}, {"name": "G3_Build_Table_01", "category": "buildings", "faces": 138, "verts": 200, "dims": [1.81, 1.77, 0.87], "materials": ["G3_Wood_Planks", "G3_Wood_Dark", "G3_ENV_Canvas"], "thumb": "thumbs/G3_Build_Table_01.webp", "title": "Стол со скамьями", "description": "Дубовый стол со скамьями и деревянной посудой.", "category_label": "Постройки", "category_order": 5, "display_order": 52, "height": 0.87}, {"name": "G3_Build_Bed_01", "category": "buildings", "faces": 96, "verts": 128, "dims": [1.25, 2.05, 1.24], "materials": ["G3_Wood_Dark", "G3_ENV_Canvas", "G3_Leather_Rope"], "thumb": "thumbs/G3_Build_Bed_01.webp", "title": "Кровать с мехом", "description": "Кровать с деревянным каркасом, матрасом, подушкой и меховым одеялом.", "category_label": "Постройки", "category_order": 5, "display_order": 53, "height": 1.24}, {"name": "G3_Build_Door_01", "category": "buildings", "faces": 126, "verts": 160, "dims": [1.5, 0.52, 2.34], "materials": ["G3_Wood_Planks", "G3_Wood_Dark", "G3_Iron_Rusty", "G3_Stone"], "thumb": "thumbs/G3_Build_Door_01.webp", "title": "Дверь с рамой", "description": "Дверь с рамой, порогом, железными петлями и кольцом.", "category_label": "Постройки", "category_order": 5, "display_order": 54, "height": 2.34}, {"name": "G3_Build_Ladder_01", "category": "buildings", "faces": 117, "verts": 174, "dims": [0.83, 0.12, 3.18], "materials": ["G3_Wood_Dark", "G3_Wood_Planks", "G3_Iron_Rusty"], "thumb": "thumbs/G3_Build_Ladder_01.webp", "title": "Лестница-стремянка", "description": "Приставная деревянная лестница с железными креплениями.", "category_label": "Постройки", "category_order": 5, "display_order": 55, "height": 3.18}, {"name": "G3_Prop_Campfire_01", "category": "props", "faces": 1009, "verts": 640, "dims": [1.96, 1.93, 1.29], "materials": ["G3_ENV_Rock", "G3_ENV_Moss", "G3_Bark", "G3_Flame", "G3_ENV_Ember", "G3_ENV_IronDark"], "thumb": "thumbs/G3_Prop_Campfire_01.webp", "title": "Костёр с котлом", "description": "Костёр с каменным кольцом, треногой и котлом.", "category_label": "Пропсы", "category_order": 6, "display_order": 56, "height": 1.29}, {"name": "G3_Prop_Tent_01", "category": "props", "faces": 109, "verts": 151, "dims": [2.84, 2.12, 1.4], "materials": ["G3_ENV_Canvas", "G3_Wood_Dark", "G3_Wood_Planks", "G3_Iron_Rusty"], "thumb": "thumbs/G3_Prop_Tent_01.webp", "title": "Палатка", "description": "Походная палатка с деревянным каркасом и лежаком.", "category_label": "Пропсы", "category_order": 6, "display_order": 57, "height": 1.4}, {"name": "G3_Prop_Bridge_01", "category": "props", "faces": 174, "verts": 232, "dims": [4.47, 1.7, 1.42], "materials": ["G3_Wood_Planks", "G3_Wood_Dark", "G3_Stone", "G3_Iron_Rusty"], "thumb": "thumbs/G3_Prop_Bridge_01.webp", "title": "Мостик", "description": "Небольшой деревянный мостик с перилами и каменными опорами.", "category_label": "Пропсы", "category_order": 6, "display_order": 58, "height": 1.42}, {"name": "G3_Prop_Well_01", "category": "props", "faces": 564, "verts": 646, "dims": [2.61, 2.15, 2.98], "materials": ["G3_Stone", "G3_Wood_Dark", "G3_Wood_Planks", "G3_Thatch", "G3_Iron_Rusty", "G3_ENV_Water", "G3_Leather_Rope", "G3_ENV_Moss"], "thumb": "thumbs/G3_Prop_Well_01.webp", "title": "Колодец", "description": "Колодец с каменным кольцом, навесом и ведром.", "category_label": "Пропсы", "category_order": 6, "display_order": 59, "height": 2.98}, {"name": "G3_Prop_Oven_01", "category": "props", "faces": 589, "verts": 370, "dims": [1.99, 1.43, 1.93], "materials": ["G3_Stone", "G3_Wood_Planks", "G3_Wood_Dark", "G3_Iron_Rusty", "G3_ENV_Ember", "G3_ENV_OvenInterior", "G3_ENV_Moss"], "thumb": "thumbs/G3_Prop_Oven_01.webp", "title": "Печь", "description": "Каменная печь с дымоходом, топкой и деревянной лопатой.", "category_label": "Пропсы", "category_order": 6, "display_order": 60, "height": 1.93}, {"name": "G3_Prop_Cart_01", "category": "props", "faces": 312, "verts": 452, "dims": [2.82, 1.42, 0.85], "materials": ["G3_Wood_Planks", "G3_Wood_Dark", "G3_Iron_Rusty"], "thumb": "thumbs/G3_Prop_Cart_01.webp", "title": "Телега", "description": "Деревянная телега с четырьмя колёсами и ручками.", "category_label": "Пропсы", "category_order": 6, "display_order": 61, "height": 0.85}, {"name": "G3_Prop_Chest_01", "category": "props", "faces": 234, "verts": 262, "dims": [0.95, 0.64, 0.76], "materials": ["G3_Wood_Planks", "G3_Wood_Dark", "G3_Iron_Rusty", "G3_ENV_OvenInterior"], "thumb": "thumbs/G3_Prop_Chest_01.webp", "title": "Сундук", "description": "Деревянный сундук с изогнутой крышкой, железными полосами и замком.", "category_label": "Пропсы", "category_order": 6, "display_order": 62, "height": 0.76}, {"name": "G3_Prop_Signpost_01", "category": "props", "faces": 90, "verts": 76, "dims": [1.56, 0.24, 2.2], "materials": ["G3_Wood_Dark", "G3_Wood_Planks", "G3_Iron_Rusty"], "thumb": "thumbs/G3_Prop_Signpost_01.webp", "title": "Указатель", "description": "Деревянный указатель с двумя досками.", "category_label": "Пропсы", "category_order": 6, "display_order": 63, "height": 2.2}, {"name": "G3_Prop_Bench_01", "category": "props", "faces": 246, "verts": 240, "dims": [1.8, 0.6, 1.11], "materials": ["G3_Wood_Planks", "G3_Wood_Dark", "G3_Iron_Rusty"], "thumb": "thumbs/G3_Prop_Bench_01.webp", "title": "Скамья", "description": "Простая деревянная скамья для лагеря.", "category_label": "Пропсы", "category_order": 6, "display_order": 64, "height": 1.11}, {"name": "G3_Prop_Fence_01", "category": "props", "faces": 30, "verts": 40, "dims": [2.73, 0.13, 1.16], "materials": ["G3_Wood_Dark", "G3_Wood_Planks"], "thumb": "thumbs/G3_Prop_Fence_01.webp", "title": "Забор", "description": "Секция деревянного забора для лагеря или деревни.", "category_label": "Пропсы", "category_order": 6, "display_order": 65, "height": 1.16}, {"name": "G3_Prop_StandingStone_01", "category": "props", "faces": 658, "verts": 354, "dims": [1.16, 1.22, 3.04], "materials": ["G3_ENV_Rock", "G3_ENV_Moss", "G3_ENV_Crystal"], "thumb": "thumbs/G3_Prop_StandingStone_01.webp", "title": "Стоячий камень", "description": "Стоячий камень с рунами и камнями у основания.", "category_label": "Пропсы", "category_order": 6, "display_order": 66, "height": 3.04}, {"name": "G3_Prop_RuinPillar_01", "category": "props", "faces": 214, "verts": 148, "dims": [1.07, 1.07, 3.78], "materials": ["G3_Stone", "G3_ENV_Moss", "G3_ENV_Rock"], "thumb": "thumbs/G3_Prop_RuinPillar_01.webp", "title": "Руинная колонна", "description": "Руинная колонна с обломанной вершиной.", "category_label": "Пропсы", "category_order": 6, "display_order": 67, "height": 3.78}, {"name": "G3_Prop_Gravestone_01", "category": "props", "faces": 104, "verts": 80, "dims": [0.95, 0.55, 1.13], "materials": ["G3_Stone", "G3_ENV_Moss", "G3_Iron_Rusty"], "thumb": "thumbs/G3_Prop_Gravestone_01.webp", "title": "Надгробие", "description": "Надгробие с крестом и мхом.", "category_label": "Пропсы", "category_order": 6, "display_order": 68, "height": 1.13}, {"name": "G3_Prop_OreVein_01", "category": "props", "faces": 449, "verts": 274, "dims": [2.6, 3.13, 2.3], "materials": ["G3_ENV_Rock", "G3_ENV_Moss", "G3_ENV_Crystal"], "thumb": "thumbs/G3_Prop_OreVein_01.webp", "title": "Рудный выход", "description": "Рудный выход с кристаллами для шахт и пещер.", "category_label": "Пропсы", "category_order": 6, "display_order": 69, "height": 2.3}, {"name": "G3_Prop_Log_01", "category": "props", "faces": 495, "verts": 362, "dims": [3.12, 0.99, 0.76], "materials": ["G3_Bark", "G3_ENV_CutWood", "G3_ENV_Moss", "G3_ENV_MushroomCap", "G3_ENV_MushroomStem"], "thumb": "thumbs/G3_Prop_Log_01.webp", "title": "Бревно с грибами", "description": "Старое бревно с грибами, мхом и обломанными ветками.", "category_label": "Пропсы", "category_order": 6, "display_order": 70, "height": 0.76}, {"name": "G3_Prop_Stump_01", "category": "props", "faces": 417, "verts": 925, "dims": [1.02, 1.03, 0.76], "materials": ["G3_Bark", "G3_ENV_CutWood", "G3_ENV_Moss", "G3_ENV_Ring"], "thumb": "thumbs/G3_Prop_Stump_01.webp", "title": "Пень", "description": "Пень с корнями, мхом и годовыми кольцами на срезе.", "category_label": "Пропсы", "category_order": 6, "display_order": 71, "height": 0.76}, {"name": "G3_Prop_Stump_Oak_Large_01", "category": "props", "faces": 445, "verts": 961, "dims": [2.11, 2.15, 0.74], "materials": ["G3_Bark", "G3_ENV_CutWood", "G3_ENV_Moss", "G3_ENV_Ring"], "thumb": "thumbs/G3_Prop_Stump_Oak_Large_01.webp", "title": "Пень крупного дуба", "description": "Пень крупного дуба под диаметр ствола, с корнями и годовыми кольцами.", "category_label": "Пропсы", "category_order": 6, "display_order": 72, "height": 0.74}, {"name": "G3_Prop_Stump_Oak_Young_01", "category": "props", "faces": 355, "verts": 886, "dims": [1.19, 1.24, 0.51], "materials": ["G3_Bark", "G3_ENV_CutWood", "G3_ENV_Moss", "G3_ENV_Ring"], "thumb": "thumbs/G3_Prop_Stump_Oak_Young_01.webp", "title": "Пень молодого дуба", "description": "Пень молодого дуба с корнями и кольцами.", "category_label": "Пропсы", "category_order": 6, "display_order": 73, "height": 0.51}, {"name": "G3_Prop_Stump_Pine_Tall_01", "category": "props", "faces": 337, "verts": 877, "dims": [1.38, 1.38, 0.62], "materials": ["G3_Bark", "G3_ENV_CutWood", "G3_ENV_Moss", "G3_ENV_Ring"], "thumb": "thumbs/G3_Prop_Stump_Pine_Tall_01.webp", "title": "Пень высокой сосны", "description": "Пень высокой сосны с характерной корой и корнями.", "category_label": "Пропсы", "category_order": 6, "display_order": 74, "height": 0.62}, {"name": "G3_Prop_Stump_Pine_Young_01", "category": "props", "faces": 301, "verts": 844, "dims": [0.99, 0.99, 0.45], "materials": ["G3_Bark", "G3_ENV_CutWood", "G3_ENV_Moss", "G3_ENV_Ring"], "thumb": "thumbs/G3_Prop_Stump_Pine_Young_01.webp", "title": "Пень молодой сосны", "description": "Пень молодой сосны с корнями.", "category_label": "Пропсы", "category_order": 6, "display_order": 75, "height": 0.45}, {"name": "G3_Prop_Stump_Birch_01", "category": "props", "faces": 313, "verts": 859, "dims": [1.11, 1.25, 0.54], "materials": ["G3_ENV_BirchBark", "G3_ENV_CutWood", "G3_ENV_Moss", "G3_ENV_Ring"], "thumb": "thumbs/G3_Prop_Stump_Birch_01.webp", "title": "Пень берёзы", "description": "Пень берёзы со светлой корой и годовыми кольцами.", "category_label": "Пропсы", "category_order": 6, "display_order": 76, "height": 0.54}, {"name": "G3_Prop_Stump_Beech_01", "category": "props", "faces": 369, "verts": 904, "dims": [1.61, 1.51, 0.55], "materials": ["G3_Bark", "G3_ENV_CutWood", "G3_ENV_Moss", "G3_ENV_Ring"], "thumb": "thumbs/G3_Prop_Stump_Beech_01.webp", "title": "Пень бука", "description": "Пень бука с корнями и мхом.", "category_label": "Пропсы", "category_order": 6, "display_order": 77, "height": 0.55}, {"name": "G3_Prop_Stump_Willow_01", "category": "props", "faces": 409, "verts": 928, "dims": [1.8, 1.61, 0.52], "materials": ["G3_Bark", "G3_ENV_CutWood", "G3_ENV_Moss", "G3_ENV_Ring"], "thumb": "thumbs/G3_Prop_Stump_Willow_01.webp", "title": "Пень ивы", "description": "Пень ивы с корнями и мхом.", "category_label": "Пропсы", "category_order": 6, "display_order": 78, "height": 0.52}, {"name": "G3_Prop_Stump_Dead_01", "category": "props", "faces": 315, "verts": 862, "dims": [1.26, 1.38, 0.61], "materials": ["G3_ENV_DarkBark", "G3_ENV_CutWood", "G3_ENV_Moss", "G3_ENV_Ring"], "thumb": "thumbs/G3_Prop_Stump_Dead_01.webp", "title": "Пень сухого дерева", "description": "Пень сухого дерева с тёмной корой и кольцами.", "category_label": "Пропсы", "category_order": 6, "display_order": 79, "height": 0.61}, {"name": "G3_Prop_Stump_Dead_Broken_01", "category": "props", "faces": 281, "verts": 832, "dims": [0.98, 0.98, 0.41], "materials": ["G3_ENV_DarkBark", "G3_ENV_CutWood", "G3_ENV_Moss", "G3_ENV_Ring"], "thumb": "thumbs/G3_Prop_Stump_Dead_Broken_01.webp", "title": "Пень сломанного дерева", "description": "Низкий пень сломанного дерева с тёмной корой.", "category_label": "Пропсы", "category_order": 6, "display_order": 80, "height": 0.41}, {"name": "G3_Prop_Haystack_01", "category": "props", "faces": 767, "verts": 424, "dims": [1.74, 1.82, 2.08], "materials": ["G3_ENV_Hay", "G3_Wood_Dark"], "thumb": "thumbs/G3_Prop_Haystack_01.webp", "title": "Стог сена", "description": "Стог сена с деревянным шестом.", "category_label": "Пропсы", "category_order": 6, "display_order": 81, "height": 2.08}, {"name": "G3_Prop_StoneWall_01", "category": "props", "faces": 318, "verts": 292, "dims": [3.22, 0.54, 0.92], "materials": ["G3_Stone", "G3_ENV_Moss"], "thumb": "thumbs/G3_Prop_StoneWall_01.webp", "title": "Каменная стена", "description": "Секция низкой каменной стены с мхом.", "category_label": "Пропсы", "category_order": 6, "display_order": 82, "height": 0.92}, {"name": "G3_Prop_Crate_01", "category": "props", "faces": 126, "verts": 168, "dims": [0.88, 0.7, 0.67], "materials": ["G3_Wood_Planks", "G3_Wood_Dark", "G3_Iron_Rusty"], "thumb": "thumbs/G3_Prop_Crate_01.webp", "title": "Ящик", "description": "Деревянный ящик с железными уголками.", "category_label": "Пропсы", "category_order": 6, "display_order": 83, "height": 0.67}, {"name": "G3_Prop_Barrel_01", "category": "props", "faces": 236, "verts": 276, "dims": [0.79, 0.78, 0.88], "materials": ["G3_Wood_Planks", "G3_Wood_Dark", "G3_Iron_Rusty"], "thumb": "thumbs/G3_Prop_Barrel_01.webp", "title": "Бочка", "description": "Дубовая бочка с железными обручами.", "category_label": "Пропсы", "category_order": 6, "display_order": 84, "height": 0.88}, {"name": "G3_Prop_Mushrooms_01", "category": "props", "faces": 103, "verts": 80, "dims": [0.3, 0.32, 0.36], "materials": ["G3_ENV_MushroomCap", "G3_ENV_MushroomStem", "G3_ENV_MushroomGills"], "thumb": "thumbs/G3_Prop_Mushrooms_01.webp", "title": "Боровик", "description": "Одиночный боровик с толстой ножкой и коричневой шляпкой.", "category_label": "Пропсы", "category_order": 6, "display_order": 85, "height": 0.36}, {"name": "G3_Prop_Mushrooms_02", "category": "props", "faces": 391, "verts": 264, "dims": [0.4, 0.42, 0.41], "materials": ["G3_ENV_MushroomCap_Red", "G3_ENV_MushroomStem", "G3_ENV_MushroomGills", "G3_ENV_MushroomSpot"], "thumb": "thumbs/G3_Prop_Mushrooms_02.webp", "title": "Мухомор", "description": "Одиночный красный мухомор с белыми крапинами и юбочкой на ножке.", "category_label": "Пропсы", "category_order": 6, "display_order": 86, "height": 0.41}, {"name": "G3_Prop_Mushrooms_03", "category": "props", "faces": 103, "verts": 80, "dims": [0.14, 0.15, 0.29], "materials": ["G3_ENV_MushroomCap_Orange", "G3_ENV_MushroomStem", "G3_ENV_MushroomGills"], "thumb": "thumbs/G3_Prop_Mushrooms_03.webp", "title": "Опята на бревне", "description": "Одиночный опёнок с тонкой ножкой и небольшой шляпкой.", "category_label": "Пропсы", "category_order": 6, "display_order": 87, "height": 0.29}, {"name": "G3_Prop_Mushrooms_04", "category": "props", "faces": 131, "verts": 108, "dims": [0.46, 0.48, 0.55], "materials": ["G3_ENV_MushroomCap_Pale", "G3_ENV_MushroomStem", "G3_ENV_MushroomGills"], "thumb": "thumbs/G3_Prop_Mushrooms_04.webp", "title": "Гриб-зонтик", "description": "Одиночный высокий гриб-зонтик с широкой светлой шляпкой.", "category_label": "Пропсы", "category_order": 6, "display_order": 88, "height": 0.55}, {"name": "G3_Prop_Mushrooms_05", "category": "props", "faces": 114, "verts": 98, "dims": [0.14, 0.14, 0.57], "materials": ["G3_ENV_MushroomCap_Dark", "G3_ENV_MushroomStem", "G3_ENV_MushroomGills"], "thumb": "thumbs/G3_Prop_Mushrooms_05.webp", "title": "Чернильный гриб", "description": "Одиночный тёмный чернильный гриб с конической шляпкой.", "category_label": "Пропсы", "category_order": 6, "display_order": 89, "height": 0.57}, {"name": "G3_Prop_Flowers_01", "category": "props", "faces": 367, "verts": 292, "dims": [0.58, 0.53, 0.6], "materials": ["G3_ENV_Stem", "G3_ENV_Flower", "G3_ENV_Flower_Yellow", "G3_ENV_Grass"], "thumb": "thumbs/G3_Prop_Flowers_01.webp", "title": "Лесные цветы", "description": "Кластер лесных цветов для лугов и опушек.", "category_label": "Пропсы", "category_order": 6, "display_order": 90, "height": 0.6}, {"name": "G3_Weapon_Bow_01", "category": "weapons", "faces": 185, "verts": 214, "dims": [0.29, 0.11, 1.87], "materials": ["G3_Wood_Dark", "G3_Leather_Rope", "G3_Iron_Rusty", "G3_ENV_Canvas"], "thumb": "thumbs/G3_Weapon_Bow_01.webp", "title": "Лук", "description": "Деревянный лук с кожаной рукоятью, тетивой и роговыми наконечниками.", "category_label": "Оружие и снасти", "category_order": 7, "display_order": 91, "height": 1.87}, {"name": "G3_Weapon_Crossbow_01", "category": "weapons", "faces": 224, "verts": 275, "dims": [1.69, 1.85, 0.31], "materials": ["G3_Wood_Dark", "G3_Wood_Planks", "G3_Iron_Rusty", "G3_Leather_Rope", "G3_ENV_FeatherDark"], "thumb": "thumbs/G3_Weapon_Crossbow_01.webp", "title": "Арбалет", "description": "Арбалет с деревянным ложем, стальными плечами, стременем и заряженным болтом.", "category_label": "Оружие и снасти", "category_order": 7, "display_order": 92, "height": 0.31}, {"name": "G3_Weapon_Rifle_01", "category": "weapons", "faces": 158, "verts": 236, "dims": [0.2, 1.96, 0.36], "materials": ["G3_Wood_Dark", "G3_Wood_Planks", "G3_Iron_Rusty", "G3_ENV_IronDark", "G3_Leather_Rope"], "thumb": "thumbs/G3_Weapon_Rifle_01.webp", "title": "Кремнёвая винтовка", "description": "Кремнёвая винтовка с деревянным ложем, стволом, замком и ремнём.", "category_label": "Оружие и снасти", "category_order": 7, "display_order": 93, "height": 0.36}, {"name": "G3_Weapon_TOZ_01", "category": "weapons", "faces": 176, "verts": 272, "dims": [0.22, 1.96, 0.32], "materials": ["G3_Wood_Dark", "G3_Wood_Planks", "G3_Iron_Rusty", "G3_ENV_IronDark", "G3_Leather_Rope"], "thumb": "thumbs/G3_Weapon_TOZ_01.webp", "title": "Двустволка ТОЗ", "description": "Двуствольное ружьё ТОЗ с деревянным прикладом и двумя стволами.", "category_label": "Оружие и снасти", "category_order": 7, "display_order": 94, "height": 0.32}, {"name": "G3_Weapon_FishingRod_01", "category": "weapons", "faces": 218, "verts": 272, "dims": [1.05, 0.19, 2.55], "materials": ["G3_Wood_Dark", "G3_Leather_Rope", "G3_Iron_Rusty", "G3_ENV_Canvas", "G3_ENV_Berry", "G3_Wood_Planks"], "thumb": "thumbs/G3_Weapon_FishingRod_01.webp", "title": "Удочка", "description": "Удочка с катушкой, леской, поплавком и крючком.", "category_label": "Оружие и снасти", "category_order": 7, "display_order": 95, "height": 2.55}, {"name": "G3_Arrow_Hunting_01", "category": "arrows", "faces": 27, "verts": 57, "dims": [0.1, 1.04, 0.11], "materials": ["G3_Wood_Dark", "G3_Iron_Rusty", "G3_ENV_FeatherDark", "G3_ENV_FeatherLight", "G3_ENV_Ember"], "thumb": "thumbs/G3_Arrow_Hunting_01.webp", "title": "Охотничья стрела", "description": "Лёгкая охотничья стрела с узким железным наконечником.", "category_label": "Стрелы", "category_order": 8, "display_order": 96, "height": 0.11}, {"name": "G3_Arrow_War_01", "category": "arrows", "faces": 25, "verts": 69, "dims": [0.1, 1.18, 0.11], "materials": ["G3_Wood_Dark", "G3_Iron_Rusty", "G3_ENV_FeatherDark", "G3_ENV_FeatherLight", "G3_ENV_Ember"], "thumb": "thumbs/G3_Arrow_War_01.webp", "title": "Боевая стрела", "description": "Боевая стрела с широким наконечником и светлым оперением.", "category_label": "Стрелы", "category_order": 8, "display_order": 97, "height": 0.11}, {"name": "G3_Arrow_Fire_01", "category": "arrows", "faces": 107, "verts": 99, "dims": [0.1, 1.07, 0.11], "materials": ["G3_Wood_Dark", "G3_Iron_Rusty", "G3_ENV_FeatherDark", "G3_ENV_FeatherLight", "G3_ENV_Ember"], "thumb": "thumbs/G3_Arrow_Fire_01.webp", "title": "Огненная стрела", "description": "Стрела с тлеющим наконечником и тёмным оперением.", "category_label": "Стрелы", "category_order": 8, "display_order": 98, "height": 0.11}, {"name": "G3_Quiver_01", "category": "arrows", "faces": 233, "verts": 349, "dims": [0.34, 0.33, 1.48], "materials": ["G3_Leather_Rope", "G3_Wood_Dark", "G3_Iron_Rusty", "G3_ENV_FeatherDark", "G3_ENV_FeatherLight", "G3_ENV_Ember"], "thumb": "thumbs/G3_Quiver_01.webp", "title": "Колчан", "description": "Колчан с тремя стрелами и кожаными ремнями.", "category_label": "Стрелы", "category_order": 8, "display_order": 99, "height": 1.48}];
+const CATEGORY_LABELS = {"trees": "Деревья", "bushes": "Кусты и трава", "rocks": "Камни", "cliffs": "Скалы", "caves": "Пещеры", "buildings": "Постройки", "props": "Пропсы", "weapons": "Оружие и снасти", "arrows": "Стрелы"};
+const CATEGORY_ORDER = ["trees", "bushes", "rocks", "cliffs", "caves", "buildings", "props", "weapons", "arrows"];
+const state = { cat: "all", q: "", sort: "category" };
+const $ = (s) => document.querySelector(s);
+const grid = $("#grid");
+const chips = $("#chips");
+const count = $("#count");
+const modal = $("#modal");
+let activeName = null;
+let lastFocus = null;
+
+const nf = new Intl.NumberFormat("ru-RU");
+const fmt = (n) => nf.format(n);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;" }[c]));
+const dims = (d) => d.map((v) => Number(v).toLocaleString("ru-RU", { maximumFractionDigits: 2 })).join(" × ") + " м";
+
+function matches(a) {
+  const q = state.q.trim().toLowerCase();
+  if (!q) return true;
+  const hay = [a.name, a.title, a.description, a.category_label, ...(a.materials || [])].join(" ").toLowerCase();
+  return hay.includes(q);
+}
+
+function visible() {
+  let list = ASSETS.filter((a) => (state.cat === "all" || a.category === state.cat) && matches(a));
+  if (state.sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+  else if (state.sort === "faces") list.sort((a, b) => b.faces - a.faces);
+  else if (state.sort === "height") list.sort((a, b) => b.height - a.height);
+  else list.sort((a, b) => (a.category_order - b.category_order) || (a.display_order - b.display_order) || a.name.localeCompare(b.name));
+  return list;
+}
+
+function card(a) {
+  return `<article class="card" data-name="${esc(a.name)}" tabindex="0" role="button" aria-label="Открыть ${esc(a.name)}">
+    <div class="thumb">
+      <span class="badge-cat">${esc(a.category_label)}</span>
+      <span class="badge-3d">3D</span>
+      <img src="${esc(a.thumb)}" alt="${esc(a.title)} — ${esc(a.name)}" loading="lazy" decoding="async">
+      <span class="thumb-name" title="${esc(a.name)}">${esc(a.name)}</span>
+    </div>
+    <div class="card-body">
+      <h3>${esc(a.title)}</h3>
+      <p class="desc">${esc(a.description)}</p>
+      <div class="mini-stats">
+        <span class="pill"><b>${fmt(a.faces)}</b> пол.</span>
+        <span class="pill">${esc(dims(a.dims))}</span>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderChips() {
+  const counts = {};
+  for (const a of ASSETS) counts[a.category] = (counts[a.category] || 0) + 1;
+  let html = `<button class="chip ${state.cat === "all" ? "active" : ""}" data-cat="all">Все <small>${ASSETS.length}</small></button>`;
+  for (const c of CATEGORY_ORDER) {
+    html += `<button class="chip ${state.cat === c ? "active" : ""}" data-cat="${c}">${esc(CATEGORY_LABELS[c] || c)} <small>${counts[c] || 0}</small></button>`;
+  }
+  chips.innerHTML = html;
+  chips.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
+    state.cat = b.dataset.cat;
+    renderChips();
+    render();
+  }));
+}
+
+function render() {
+  const list = visible();
+  grid.innerHTML = list.length ? list.map(card).join("") : `<div class="empty">Ничего не найдено. Попробуй другой запрос или категорию.</div>`;
+  count.textContent = `Показано ${list.length} из ${ASSETS.length}`;
+  grid.querySelectorAll(".card").forEach((el) => {
+    const open = () => openModal(el.dataset.name);
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+}
+
+function openModal(name) {
+  const a = ASSETS.find((x) => x.name === name);
+  if (!a) return;
+  activeName = name;
+  lastFocus = document.activeElement;
+  $("#modal-img").src = a.thumb;
+  $("#modal-img").alt = `${a.title} — ${a.name}`;
+  $("#modal-img").style.display = customElements.get("model-viewer") ? "none" : "block";
+  const viewer = $("#modal-viewer");
+  if (viewer) {
+    viewer.setAttribute("loading", "eager");
+    viewer.setAttribute("src", "models/" + a.name + ".glb");
+    viewer.setAttribute("poster", a.thumb);
+    viewer.setAttribute("alt", `${a.title} — ${a.name} · 3D`);
+    viewer.setAttribute("camera-orbit", "35deg 65deg auto");
+    viewer.setAttribute("field-of-view", "28deg");
+  }
+  $("#viewer-name").textContent = a.name;
+  const hint = document.querySelector(".viewer-hint");
+  if (hint) hint.style.display = customElements.get("model-viewer") ? "" : "none";
+  $("#modal-cat").textContent = a.category_label;
+  $("#modal-title").textContent = a.title;
+  $("#modal-name").textContent = a.name;
+  $("#modal-desc").textContent = a.description;
+  $("#modal-dims").textContent = dims(a.dims);
+  $("#modal-faces").textContent = fmt(a.faces);
+  $("#modal-verts").textContent = fmt(a.verts);
+  $("#modal-height").textContent = a.height.toLocaleString("ru-RU", { maximumFractionDigits: 2 }) + " м";
+  $("#modal-materials").innerHTML = (a.materials || []).map((m) => `<span class="mat">${esc(m)}</span>`).join("");
+  $("#copy-btn").textContent = "Скопировать имя";
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  $("#modal-close").focus();
+}
+
+function closeModal() {
+  modal.classList.remove("open");
+  document.body.style.overflow = "";
+  const viewer = $("#modal-viewer");
+  if (viewer) {
+    viewer.removeAttribute("src");
+    viewer.removeAttribute("poster");
+  }
+  activeName = null;
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+$("#modal-close").addEventListener("click", closeModal);
+modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+});
+$("#copy-btn").addEventListener("click", async () => {
+  if (!activeName) return;
+  try {
+    await navigator.clipboard.writeText(activeName);
+    $("#copy-btn").textContent = "Скопировано";
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = activeName;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    $("#copy-btn").textContent = "Скопировано";
+  }
+});
+$("#search").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+$("#sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+
+if (location.protocol === "file:") {
+  document.getElementById("file-warning").hidden = false;
+}
+renderChips();
+render();
+</script>
+</body>
+</html>

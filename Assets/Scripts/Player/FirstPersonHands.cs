@@ -140,6 +140,7 @@ namespace Perimeter.Player
         private struct GripSet
         {
             public Transform Weapon;
+            public Renderer[] Renderers;
             public Vector3 RightHandLocal;
             public Quaternion RightHandRotation;
             public Vector3 LeftHandLocal;
@@ -148,6 +149,8 @@ namespace Perimeter.Player
 
         private readonly List<Renderer> armRenderers = new List<Renderer>();
         private readonly GripSet[] grips = new GripSet[PlayerWeaponManager.SlotCount];
+        private readonly ViewmodelClearance clearance = new ViewmodelClearance();
+        private bool armsObstructed;
         private readonly Dictionary<Transform, Mesh> handSourceMeshes = new Dictionary<Transform, Mesh>();
         private readonly Dictionary<Transform, Mesh> handFistMeshes = new Dictionary<Transform, Mesh>();
         private readonly List<Mesh> mirroredHandMeshes = new List<Mesh>();
@@ -179,6 +182,7 @@ namespace Perimeter.Player
         private Vector3 lookSway;
         private Vector3 viewmodelOffset;
         private Vector3 handSlotBaseLocalPosition;
+        private Quaternion handSlotBaseLocalRotation;
         private Transform handSlotBaseSource;
         private Vector3 actionOffset;
         private Vector3 actionVelocity;
@@ -448,6 +452,7 @@ namespace Perimeter.Player
             {
                 handSlotBaseSource = handSlot;
                 handSlotBaseLocalPosition = handSlot.localPosition;
+                handSlotBaseLocalRotation = handSlot.localRotation;
             }
         }
 
@@ -892,6 +897,7 @@ namespace Perimeter.Player
             }
 
             ApplyViewmodelOffset();
+            SetArmsObstructed(!preview && clearance.Apply(head, handSlot, grip.Weapon, grip.Renderers, deltaTime));
 
             Vector3 rightTargetWorld = grip.Weapon.TransformPoint(grip.RightHandLocal);
             Quaternion rightTargetRotationWorld = grip.Weapon.rotation * grip.RightHandRotation;
@@ -968,17 +974,27 @@ namespace Perimeter.Player
         private void ApplyViewmodelOffset()
         {
             if (handSlot == null) return;
-            handSlot.localPosition = handSlotBaseLocalPosition + viewmodelOffset;
+            handSlot.SetLocalPositionAndRotation(handSlotBaseLocalPosition + viewmodelOffset, handSlotBaseLocalRotation);
         }
 
         private void RestoreHandSlotBase()
         {
+            clearance.Reset();
+            SetArmsObstructed(false);
             if (handSlot != null)
             {
-                handSlot.localPosition = handSlotBaseLocalPosition;
+                handSlot.SetLocalPositionAndRotation(handSlotBaseLocalPosition, handSlotBaseLocalRotation);
             }
 
             viewmodelOffset = Vector3.zero;
+        }
+
+        private void SetArmsObstructed(bool value)
+        {
+            if (armsObstructed == value) return;
+            armsObstructed = value;
+            foreach (Renderer renderer in armRenderers)
+                if (renderer != null) renderer.forceRenderingOff = value;
         }
 
         private void UpdateProceduralState(float deltaTime, bool preview)
@@ -1663,6 +1679,7 @@ namespace Perimeter.Player
             return new GripSet
             {
                 Weapon = weapon,
+                Renderers = weapon.GetComponentsInChildren<Renderer>(true),
                 RightHandLocal = weapon.InverseTransformPoint(rightWorld),
                 LeftHandLocal = weapon.InverseTransformPoint(leftWorld),
                 RightHandRotation = Quaternion.Inverse(weapon.rotation) * rightWorldRotation,
