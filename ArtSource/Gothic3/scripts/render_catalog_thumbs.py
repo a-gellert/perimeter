@@ -24,6 +24,8 @@ THUMBS.mkdir(parents=True, exist_ok=True)
 LIMIT = int(os.environ.get("G3_CATALOG_LIMIT", "0"))
 START = int(os.environ.get("G3_CATALOG_START", "0"))
 ONLY_CAT = os.environ.get("G3_CATALOG_CATEGORY", "").strip().upper()
+ONLY_NAMES = [n.strip() for n in
+              os.environ.get("G3_CATALOG_NAMES", "").split(",") if n.strip()]
 
 if UNITY_ASSETS is None:
     LIB = bpy.data.collections.get("G3_ENV_LIBRARY")
@@ -34,12 +36,16 @@ if UNITY_ASSETS is None:
               for obj in library]
     if ONLY_CAT:
         ASSETS = [asset for asset in ASSETS if asset[1] == ONLY_CAT.lower()]
+    if ONLY_NAMES:
+        wanted = set(ONLY_NAMES)
+        ASSETS = [asset for asset in ASSETS if asset[2] in wanted]
     ASSETS = ASSETS[START:]
     if LIMIT:
         ASSETS = ASSETS[:LIMIT]
 else:
     ASSETS = UNITY_ASSETS
-BATCH = UNITY_ASSETS is None and (START > 0 or LIMIT > 0 or bool(ONLY_CAT))
+BATCH = UNITY_ASSETS is None and (START > 0 or LIMIT > 0 or bool(ONLY_CAT)
+                                  or bool(ONLY_NAMES))
 print("catalog assets:", len(ASSETS), "start:", START)
 
 # ---------------------------------------------------------------------------

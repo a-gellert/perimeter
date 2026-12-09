@@ -651,43 +651,90 @@ def build_well(M: dict, seed: int = 912) -> Builder:
     return b
 
 
-def build_oven(M: dict, seed: int = 913) -> Builder:
-    b = Builder("G3_Prop_Oven_01", [M["stone"], M["wood_planks"], M["wood_dark"],
-                                    M["iron"], M["ember"], M["oven_interior"],
-                                    M["moss"]], smooth=True)
-    rng = random.Random(seed)
-    # stone base
-    b.add_box((0, 0, 0.275), (1.60, 1.30, 0.55), mat=0, uv_scale=1.5)
-    b.add_box((0, -0.60, 0.60), (1.20, 0.16, 0.14), mat=0, uv_scale=1.3)
-    # dome
-    b.add_sphere((0, 0.02, 0.86), 0.75, mat=0, subdiv=3,
-                 scale=(1.0, 0.92, 0.66), smooth=True)
-    # dark mouth and stone arch
-    b.add_box((0, -0.55, 0.78), (0.52, 0.20, 0.40), mat=5, uv_scale=1.0)
-    for x in (-0.33, 0.33):
-        b.add_box((x, -0.63, 0.80), (0.13, 0.16, 0.60), mat=0, uv_scale=1.0)
-    b.add_box((0, -0.64, 1.10), (0.82, 0.16, 0.15), mat=0, uv_scale=1.2)
-    # glowing embers inside
-    b.add_sphere((0, -0.48, 0.68), 0.12, mat=4, subdiv=2,
-                 scale=(1.0, 0.40, 0.55), smooth=True)
-    # chimney
-    b.add_box((0.45, 0.35, 1.42), (0.28, 0.28, 0.85), mat=0, uv_scale=1.0)
-    b.add_box((0.45, 0.35, 1.88), (0.38, 0.38, 0.10), mat=0, uv_scale=1.0)
-    # moss patches
-    for i in range(6):
-        a = rng.uniform(0, math.tau)
-        b.add_sphere((math.cos(a) * 0.55, math.sin(a) * 0.38 + 0.15,
-                      rng.uniform(0.62, 1.12)), rng.uniform(0.06, 0.11),
-                     mat=6, subdiv=1, scale=(1.3, 1.0, 0.3), smooth=True)
-    # wooden oven peel leaning against the side
-    b.add_tube([Vector((0.98, 0.18, 0.10)), Vector((0.98, 0.18, 1.25))],
-               [0.028, 0.026], sides=5, mat=2, uv_scale=0.8,
-               noise_amt=0.02, seed=seed)
-    b.add_box((0.98, 0.18, 1.42), (0.38, 0.06, 0.46),
-              rotation=(0, 0.10, 0.04), mat=1, uv_scale=1.0)
-    # iron handle on the peel
-    b.add_tube([Vector((0.98, 0.18, 1.10)), Vector((0.98, 0.18, 1.22))],
-               [0.035, 0.035], sides=6, mat=3, uv_scale=0.5, noise_amt=0.0)
+def build_stove(M: dict, seed: int = 913) -> Builder:
+    """Cast-iron potbelly stove ("burzhuyka") with a firebox and chimney."""
+    b = Builder("G3_Prop_Stove_01",
+                [M["iron_dark"], M["iron"], M["ember"], M["stone"]],
+                smooth=False)
+    # stone hearth slab and four cast-iron legs
+    b.add_box((0, 0, 0.035), (0.98, 0.82, 0.07), mat=3, uv_scale=1.4)
+    for x in (-0.28, 0.28):
+        for y in (-0.22, 0.22):
+            b.add_box((x, y, 0.20), (0.055, 0.055, 0.26), mat=0, uv_scale=1.0)
+            b.add_box((x, y, 0.08), (0.11, 0.11, 0.03), mat=1, uv_scale=0.8)
+    # ash drum
+    b.add_tube([(0, 0, 0.32), (0, 0, 0.46)], [0.31, 0.33], sides=16,
+               mat=0, cap=True, uv_scale=0.8, noise_amt=0.0)
+    b.add_tube([(0, 0, 0.33), (0, 0, 0.37)], [0.345, 0.345], sides=16,
+               mat=1, cap=False, uv_scale=0.6, noise_amt=0.0)
+    # potbelly body
+    b.add_tube([(0, 0, 0.44), (0, 0, 0.56), (0, 0, 0.72), (0, 0, 0.90),
+                (0, 0, 1.07), (0, 0, 1.19)],
+               [0.29, 0.34, 0.38, 0.37, 0.33, 0.29], sides=16,
+               mat=0, cap=True, uv_scale=0.9, noise_amt=0.006, seed=seed)
+    for z, r in ((0.52, 0.35), (0.78, 0.395), (1.04, 0.34)):
+        b.add_tube([(0, 0, z), (0, 0, z + 0.035)], [r, r], sides=16,
+                   mat=1, cap=False, uv_scale=0.6, noise_amt=0.0)
+    b.add_tube([(0, 0, 1.18), (0, 0, 1.23)], [0.30, 0.32], sides=16,
+               mat=0, cap=False, uv_scale=0.6, noise_amt=0.0)
+    # top cooking plate, rim and lid
+    b.add_tube([(0, 0, 1.22), (0, 0, 1.28)], [0.35, 0.35], sides=16,
+               mat=0, cap=True, uv_scale=0.7, noise_amt=0.0)
+    b.add_tube([(0, 0, 1.28), (0, 0, 1.31)], [0.37, 0.37], sides=16,
+               mat=1, cap=False, uv_scale=0.6, noise_amt=0.0)
+    b.add_tube([(0, 0, 1.29), (0, 0, 1.315)], [0.19, 0.19], sides=16,
+               mat=1, cap=True, uv_scale=0.6, noise_amt=0.0)
+    b.add_tube([(0, 0, 1.315), (0, 0, 1.345)], [0.045, 0.045], sides=8,
+               mat=0, cap=True, uv_scale=0.5, noise_amt=0.0)
+    b.add_box((0, -0.02, 1.33), (0.16, 0.035, 0.035), mat=1, uv_scale=0.8)
+    # chimney pipe with collars and damper
+    b.add_tube([(0, 0, 1.30), (0, 0, 2.14)], [0.105, 0.095], sides=12,
+               mat=0, cap=True, uv_scale=1.0, noise_amt=0.004, seed=seed + 1)
+    for z in (1.36, 1.90):
+        b.add_tube([(0, 0, z), (0, 0, z + 0.045)], [0.13, 0.13], sides=12,
+                   mat=1, cap=False, uv_scale=0.6, noise_amt=0.0)
+    b.add_tube([(0.07, 0, 1.60), (0.23, 0, 1.64)], [0.018, 0.018], sides=6,
+               mat=1, cap=True, uv_scale=0.5, noise_amt=0.0)
+    b.add_sphere((0.24, 0, 1.645), 0.035, mat=0, subdiv=1, smooth=True)
+    # firebox door with a glowing grate and iron fittings
+    b.add_box((0, -0.365, 0.77), (0.40, 0.075, 0.44), mat=0, uv_scale=0.9)
+    b.add_box((0, -0.410, 0.77), (0.32, 0.035, 0.36), mat=1, uv_scale=0.8)
+    b.add_box((0, -0.432, 0.75), (0.19, 0.015, 0.18), mat=2, uv_scale=0.8)
+    for z in (0.69, 0.81):
+        b.add_box((0, -0.444, z), (0.21, 0.018, 0.020), mat=0, uv_scale=0.6)
+    b.add_box((0, -0.444, 0.75), (0.018, 0.018, 0.22), mat=0, uv_scale=0.6)
+    for z in (0.62, 0.92):
+        b.add_box((-0.215, -0.400, z), (0.075, 0.035, 0.09), mat=1,
+                  uv_scale=0.7)
+    b.add_box((0.225, -0.405, 0.77), (0.06, 0.035, 0.05), mat=1, uv_scale=0.7)
+    b.add_tube([(0.245, -0.425, 0.77), (0.245, -0.470, 0.77)],
+               [0.035, 0.030], sides=8, mat=0, cap=True, uv_scale=0.5,
+               noise_amt=0.0)
+    # ash door and lip
+    b.add_box((0, -0.305, 0.42), (0.29, 0.065, 0.17), mat=0, uv_scale=0.8)
+    b.add_box((0, -0.342, 0.42), (0.22, 0.025, 0.11), mat=1, uv_scale=0.7)
+    b.add_box((0.11, -0.345, 0.42), (0.045, 0.025, 0.035), mat=1,
+              uv_scale=0.6)
+    b.add_box((0, -0.40, 0.31), (0.56, 0.10, 0.035), mat=0, uv_scale=0.8)
+    # side handles
+    for side in (-1, 1):
+        x = side * 0.37
+        b.add_tube([(x, -0.10, 0.99), (x + side * 0.07, -0.10, 0.99),
+                    (x + side * 0.07, 0.10, 0.99), (x, 0.10, 0.99)],
+                   [0.020, 0.020, 0.020, 0.020], sides=6, mat=1, cap=True,
+                   uv_scale=0.5, noise_amt=0.0)
+    # small iron kettle on the hot plate
+    b.add_sphere((0.08, 0.04, 1.38), 0.13, mat=0, subdiv=2,
+                 scale=(1.0, 0.82, 0.78), smooth=True)
+    b.add_tube([(0.08, 0.04, 1.43), (0.08, 0.04, 1.50)], [0.075, 0.055],
+               sides=10, mat=0, cap=True, uv_scale=0.5, noise_amt=0.0)
+    b.add_tube([(0.18, 0.02, 1.40), (0.31, 0.02, 1.47)], [0.025, 0.018],
+               sides=6, mat=0, cap=True, uv_scale=0.5, noise_amt=0.0)
+    handle_pts = [Vector((0.08 + math.cos(a) * 0.075,
+                          0.04 + math.sin(a) * 0.075, 1.50 + math.sin(a) * 0.04))
+                  for a in [i * math.pi / 8 for i in range(9)]]
+    b.add_tube(handle_pts, [0.012] * len(handle_pts), sides=4, mat=1,
+               cap=True, uv_scale=0.4, noise_amt=0.0, seed=seed + 2)
     return b
 
 

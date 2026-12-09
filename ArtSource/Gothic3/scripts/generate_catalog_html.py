@@ -17,6 +17,14 @@ CAT = ROOT / "Catalog"
 THUMBS = CAT / "thumbs"
 DATA_FILE = CAT / "catalog_data.json"
 EXPORTS = ROOT / "Exports" / "EnvironmentPack"
+PLAY_MODE = ROOT.parents[1] / "Screenshots"
+UNITY_SHOTS = {
+    "unity_village": "TaigaPlayableHouses.png",
+    "unity_caves": "TaigaCaveInterior.png",
+    "unity_gate": "TaigaGateFit.png",
+    "unity_door": "TaigaShutterFit.png",
+}
+UNITY_FOLIAGE = {"G3_Bush_Forest_01", "G3_Bush_Forest_02", "G3_Plant_Grass_01", "G3_Plant_Grass_Dry_01"}
 
 CATEGORY_LABELS = {
     "trees": "Деревья",
@@ -57,7 +65,7 @@ DISPLAY_ORDER = [
     "G3_Build_Table_01", "G3_Build_Bed_01", "G3_Build_Door_01",
     "G3_Build_Ladder_01",
     "G3_Prop_Campfire_01", "G3_Prop_Tent_01", "G3_Prop_Bridge_01",
-    "G3_Prop_Well_01", "G3_Prop_Oven_01", "G3_Prop_Cart_01",
+    "G3_Prop_Well_01", "G3_Prop_Stove_01", "G3_Prop_Cart_01",
     "G3_Prop_Chest_01", "G3_Prop_Signpost_01", "G3_Prop_Bench_01",
     "G3_Prop_Fence_01", "G3_Prop_StandingStone_01", "G3_Prop_RuinPillar_01",
     "G3_Prop_Gravestone_01", "G3_Prop_OreVein_01", "G3_Prop_Log_01",
@@ -107,7 +115,7 @@ TITLES = {
     "G3_Prop_Mushrooms_03": "Опята на бревне",
     "G3_Prop_Mushrooms_04": "Гриб-зонтик",
     "G3_Prop_Mushrooms_05": "Чернильный гриб",
-    "G3_Prop_Oven_01": "Печь",
+    "G3_Prop_Stove_01": "Буржуйка",
     "G3_Prop_Chest_01": "Сундук",
     "G3_Prop_Bridge_01": "Мостик",
     "G3_Prop_Crate_01": "Ящик",
@@ -172,7 +180,7 @@ TITLES = {
     "G3_Build_Interior_Wall_01": "Интерьерная стена",
     "G3_Build_Fireplace_01": "Каменный камин",
     "G3_Build_Table_01": "Стол со скамьями",
-    "G3_Build_Bed_01": "Кровать с мехом",
+    "G3_Build_Bed_01": "Кровать с соломенным матрасом",
     "G3_Build_Door_01": "Дверь с рамой",
     "G3_Build_Ladder_01": "Лестница-стремянка",
     # weapons and fishing gear
@@ -213,7 +221,7 @@ DESCRIPTIONS = {
     "G3_Prop_Mushrooms_03": "Одиночный опёнок с тонкой ножкой и небольшой шляпкой.",
     "G3_Prop_Mushrooms_04": "Одиночный высокий гриб-зонтик с широкой светлой шляпкой.",
     "G3_Prop_Mushrooms_05": "Одиночный тёмный чернильный гриб с конической шляпкой.",
-    "G3_Prop_Oven_01": "Каменная печь с дымоходом, топкой и деревянной лопатой.",
+    "G3_Prop_Stove_01": "Чугунная печь-буржуйка с топкой, колосниками, дверцей и дымоходом.",
     "G3_Prop_Chest_01": "Деревянный сундук с изогнутой крышкой, железными полосами и замком.",
     "G3_Prop_Bridge_01": "Небольшой деревянный мостик с перилами и каменными опорами.",
     "G3_Prop_Crate_01": "Деревянный ящик с железными уголками.",
@@ -272,11 +280,11 @@ DESCRIPTIONS = {
     "G3_Build_Shed_01": "Открытый навес с односкатной крышей, поленницей и верстаком.",
     "G3_Build_RuinTower_01": "Круглая каменная башня с проломами, бойницами и обрушенным верхом.",
     "G3_Build_RuinWall_01": "Руинная стена с полуциркульной аркой, замковым камнем и осыпью.",
-    "G3_Build_Interior_Room_01": "Разрез комнаты: каменный пол, фахверковые стены, камин, стол и кровать.",
+    "G3_Build_Interior_Room_01": "Разрез комнаты: каменный пол, фахверковые стены, камин, стол и кровать с соломенным матрасом.",
     "G3_Build_Interior_Wall_01": "Модульная стена с дверным проёмом, фахверком и приоткрытой дверью.",
     "G3_Build_Fireplace_01": "Каменный камин с топкой, дымоходом и тлеющими углями.",
     "G3_Build_Table_01": "Дубовый стол со скамьями и деревянной посудой.",
-    "G3_Build_Bed_01": "Кровать с деревянным каркасом, матрасом, подушкой и меховым одеялом.",
+    "G3_Build_Bed_01": "Деревянная кровать в духе Gothic 3: соломенный матрас, льняная простыня, шерстяное одеяло, подушка и меховой плед.",
     "G3_Build_Door_01": "Дверь с рамой, порогом, железными петлями и кольцом.",
     "G3_Build_Ladder_01": "Приставная деревянная лестница с железными креплениями.",
     "G3_Weapon_Bow_01": "Деревянный лук с кожаной рукоятью, тетивой и роговыми наконечниками.",
@@ -284,6 +292,25 @@ DESCRIPTIONS = {
     "G3_Weapon_Rifle_01": "Кремнёвая винтовка с деревянным ложем, стволом, замком и ремнём.",
     "G3_Weapon_FishingRod_01": "Удочка с катушкой, леской, поплавком и крючком.",
     "G3_Weapon_TOZ_01": "Двуствольное ружьё ТОЗ с деревянным прикладом и двумя стволами.",
+}
+
+
+UNITY_CARDS = {
+    "G3_Gate_Gabled": ("Ворота заставы", "Навес из досок с двумя скатами, выровненными по фронтону заставы."),
+    "Taiga_Arrow": ("Стрела", "Игровая стрела с деревянным древком, оперением и железным наконечником."),
+    "Taiga_Bed": ("Кровать смотрителя", "Кровать с изголовьем, матрасом и одеялом. В Unity открывает диалог сна."),
+    "Taiga_Bolt": ("Арбалетный болт", "Короткий арбалетный болт, который появляется при выстреле."),
+    "Taiga_Cave": ("Природная пещера", "Открытый вход, проходимый тоннель и расширение со сталактитами."),
+    "Taiga_DoorLeaf": ("Дверное полотно", "Дощатая дверь с железными накладками. В Unity открывается на петле по E."),
+    "Taiga_FieldAxe": ("Походный топор", "Топор с деревянной рукоятью в кожаной обмотке."),
+    "Taiga_HuntingBow": ("Охотничий лук", "Деревянный лук. В игре плечи сгибаются, а тетива и стрела движутся при натяжении."),
+    "Taiga_HuntingRifle": ("Охотничье ружьё", "Игровая модель ружья с деревянным прикладом и металлическим стволом."),
+    "Taiga_Hut": ("Изба", "Вход, пол и остеклённые окна. Ставни вынесены за зону поворота двери."),
+    "Taiga_Lodge": ("Дом смотрителя", "Большой дом с остеклением, свободным дверным проёмом и деревянным полом."),
+    "Taiga_Mine": ("Старая шахта", "Укреплённый вход, рельсы и проходимый тоннель с деревянными опорами."),
+    "Taiga_ReelRod": ("Удочка с катушкой", "Удилище с катушкой и направляющими. Леска и поплавок движутся при забросе в Unity."),
+    "Taiga_StockCrossbow": ("Арбалет", "Деревянный арбалет. Тетива и болт управляются игровым контроллером Unity."),
+    "Taiga_Workshop": ("Мастерская", "Мастерская с односкатной крышей, верстаком, стеклом и дверью."),
 }
 
 
@@ -324,6 +351,14 @@ def convert_images(data: list[dict]) -> None:
             img.thumbnail((1200, 1200), Image.LANCZOS)
             img.save(CAT / (name + ".webp"), "WEBP", quality=88, method=6)
             print("wrote", name + ".webp", img.size)
+    for name, filename in UNITY_SHOTS.items():
+        raw = PLAY_MODE / filename
+        if not raw.is_file():
+            continue
+        with Image.open(raw) as source:
+            img = source.convert("RGB")
+        img.thumbnail((1200, 1200), Image.LANCZOS)
+        img.save(CAT / (name + ".webp"), "WEBP", quality=86, method=6)
 
 
 def merge_data(data: list[dict]) -> list[dict]:
@@ -332,8 +367,9 @@ def merge_data(data: list[dict]) -> list[dict]:
         name = item["name"]
         cat = item["category"]
         item = dict(item)
-        item["title"] = TITLES.get(name, name)
-        item["description"] = DESCRIPTIONS.get(name, "")
+        item["title"], item["description"] = UNITY_CARDS.get(name, (TITLES.get(name, name), DESCRIPTIONS.get(name, "")))
+        if name in UNITY_FOLIAGE:
+            item["unity"] = True
         item["category_label"] = CATEGORY_LABELS.get(cat, cat)
         item["category_order"] = CATEGORY_ORDER.index(cat) if cat in CATEGORY_ORDER else 99
         item["display_order"] = ORDER_MAP.get(name, 999)
@@ -1004,9 +1040,8 @@ footer{
       <div class="eyebrow">Gothic 3 · Environment Kit</div>
       <h1>Каталог моделей</h1>
       <p class="lead">
-        Полный мидполи-комплект окружения: деревья, кусты, камни, скалы, пещеры,
-        шахты, деревня, интерьеры, оружие и снасти.
-        <strong>Имя каждой модели подписано прямо на 3D-превью</strong> — скажи, какую исправить.
+        Модели окружения, зданий, пещер, оружия и снастей для Perimeter.
+        Фильтр «В Unity» показывает модели, которые уже используются в игре.
       </p>
       <div class="hero-stats">
         <div class="stat"><b>__COUNT__</b><span>моделей</span></div>
@@ -1063,12 +1098,20 @@ footer{
 
     <section class="location-row">
       <div class="location">
-        <img src="village.webp" alt="Деревня: частокол, длинный дом, башня, руины и интерьер" loading="lazy" decoding="async">
-        <span>Деревня: частокол, дом, башня, руины и интерьер</span>
+        <img src="unity_village.webp" alt="Дом смотрителя, изба и мастерская в игре" loading="lazy" decoding="async">
+        <span>Дом смотрителя, изба и мастерская в Unity</span>
       </div>
       <div class="location">
-        <img src="caves.webp" alt="Вход в пещеру в скальном массиве" loading="lazy" decoding="async">
-        <span>Вход в пещеру в скальном массиве</span>
+        <img src="unity_caves.webp" alt="Тоннель и сталактиты внутри природной пещеры" loading="lazy" decoding="async">
+        <span>Проходимый тоннель природной пещеры</span>
+      </div>
+      <div class="location">
+        <img src="unity_gate.webp" alt="Ворота с исправленным двускатным навесом" loading="lazy" decoding="async">
+        <span>Ворота после исправления навеса</span>
+      </div>
+      <div class="location">
+        <img src="unity_door.webp" alt="Открытая дверь рядом со ставнями избы" loading="lazy" decoding="async">
+        <span>Зазор между открытой дверью и ставней</span>
       </div>
     </section>
 
@@ -1114,7 +1157,7 @@ footer{
         <p class="desc" id="modal-desc"></p>
         <div class="spec-grid">
           <div class="spec"><span>Размер</span><b id="modal-dims"></b></div>
-          <div class="spec"><span>Полигоны</span><b id="modal-faces"></b></div>
+          <div class="spec"><span id="modal-face-label">Полигоны</span><b id="modal-faces"></b></div>
           <div class="spec"><span>Вершины</span><b id="modal-verts"></b></div>
           <div class="spec"><span>Высота</span><b id="modal-height"></b></div>
         </div>
@@ -1130,6 +1173,7 @@ footer{
 const ASSETS = __DATA__;
 const CATEGORY_LABELS = __CATS__;
 const CATEGORY_ORDER = __ORDER__;
+const CAN_PREVIEW_3D = location.protocol !== "file:";
 const state = { cat: "all", q: "", sort: "category" };
 const $ = (s) => document.querySelector(s);
 const grid = $("#grid");
@@ -1147,12 +1191,12 @@ const dims = (d) => d.map((v) => Number(v).toLocaleString("ru-RU", { maximumFrac
 function matches(a) {
   const q = state.q.trim().toLowerCase();
   if (!q) return true;
-  const hay = [a.name, a.title, a.description, a.category_label, ...(a.materials || [])].join(" ").toLowerCase();
+  const hay = [a.name, a.title, a.description, a.category_label, a.unity ? "Unity" : "", ...(a.materials || [])].join(" ").toLowerCase();
   return hay.includes(q);
 }
 
 function visible() {
-  let list = ASSETS.filter((a) => (state.cat === "all" || a.category === state.cat) && matches(a));
+  let list = ASSETS.filter((a) => (state.cat === "all" || (state.cat === "unity" ? a.unity : a.category === state.cat)) && matches(a));
   if (state.sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
   else if (state.sort === "faces") list.sort((a, b) => b.faces - a.faces);
   else if (state.sort === "height") list.sort((a, b) => b.height - a.height);
@@ -1164,7 +1208,7 @@ function card(a) {
   return `<article class="card" data-name="${esc(a.name)}" tabindex="0" role="button" aria-label="Открыть ${esc(a.name)}">
     <div class="thumb">
       <span class="badge-cat">${esc(a.category_label)}</span>
-      <span class="badge-3d">3D</span>
+      ${a.unity || CAN_PREVIEW_3D ? `<span class="badge-3d">${a.unity ? "Unity" : "3D"}</span>` : ""}
       <img src="${esc(a.thumb)}" alt="${esc(a.title)} — ${esc(a.name)}" loading="lazy" decoding="async">
       <span class="thumb-name" title="${esc(a.name)}">${esc(a.name)}</span>
     </div>
@@ -1172,7 +1216,7 @@ function card(a) {
       <h3>${esc(a.title)}</h3>
       <p class="desc">${esc(a.description)}</p>
       <div class="mini-stats">
-        <span class="pill"><b>${fmt(a.faces)}</b> пол.</span>
+        <span class="pill"><b>${fmt(a.faces)}</b> ${a.face_unit === "triangles" ? "треуг." : "пол."}</span>
         <span class="pill">${esc(dims(a.dims))}</span>
       </div>
     </div>
@@ -1183,6 +1227,8 @@ function renderChips() {
   const counts = {};
   for (const a of ASSETS) counts[a.category] = (counts[a.category] || 0) + 1;
   let html = `<button class="chip ${state.cat === "all" ? "active" : ""}" data-cat="all">Все <small>${ASSETS.length}</small></button>`;
+  const inUnity = ASSETS.filter((a) => a.unity).length;
+  if (inUnity) html += `<button class="chip ${state.cat === "unity" ? "active" : ""}" data-cat="unity">В Unity <small>${inUnity}</small></button>`;
   for (const c of CATEGORY_ORDER) {
     html += `<button class="chip ${state.cat === c ? "active" : ""}" data-cat="${c}">${esc(CATEGORY_LABELS[c] || c)} <small>${counts[c] || 0}</small></button>`;
   }
@@ -1212,9 +1258,11 @@ function openModal(name) {
   lastFocus = document.activeElement;
   $("#modal-img").src = a.thumb;
   $("#modal-img").alt = `${a.title} — ${a.name}`;
-  $("#modal-img").style.display = customElements.get("model-viewer") ? "none" : "block";
+  const preview = CAN_PREVIEW_3D && customElements.get("model-viewer");
+  $("#modal-img").style.display = preview ? "none" : "block";
   const viewer = $("#modal-viewer");
-  if (viewer) {
+  viewer.style.display = preview ? "" : "none";
+  if (preview) {
     viewer.setAttribute("loading", "eager");
     viewer.setAttribute("src", "models/" + a.name + ".glb");
     viewer.setAttribute("poster", a.thumb);
@@ -1224,13 +1272,14 @@ function openModal(name) {
   }
   $("#viewer-name").textContent = a.name;
   const hint = document.querySelector(".viewer-hint");
-  if (hint) hint.style.display = customElements.get("model-viewer") ? "" : "none";
-  $("#modal-cat").textContent = a.category_label;
+  if (hint) hint.style.display = preview ? "" : "none";
+  $("#modal-cat").textContent = a.category_label + (a.unity ? " · В Unity" : "");
   $("#modal-title").textContent = a.title;
   $("#modal-name").textContent = a.name;
   $("#modal-desc").textContent = a.description;
   $("#modal-dims").textContent = dims(a.dims);
   $("#modal-faces").textContent = fmt(a.faces);
+  $("#modal-face-label").textContent = a.face_unit === "triangles" ? "Треугольники" : "Полигоны";
   $("#modal-verts").textContent = fmt(a.verts);
   $("#modal-height").textContent = a.height.toLocaleString("ru-RU", { maximumFractionDigits: 2 }) + " м";
   $("#modal-materials").innerHTML = (a.materials || []).map((m) => `<span class="mat">${esc(m)}</span>`).join("");
@@ -1304,7 +1353,7 @@ def standalone_html(html: str, data: list[dict]) -> str:
         html = html.replace('url("hero.webp")', f'url("{uri(hero)}")')
     if camp.exists():
         html = html.replace('src="camp.webp"', f'src="{uri(camp)}"')
-    for name in ("village", "caves"):
+    for name in (*UNITY_SHOTS, "village", "caves"):
         p = CAT / (name + ".webp")
         if p.exists():
             html = html.replace(f'src="{name}.webp"', f'src="{uri(p)}"')
@@ -1312,14 +1361,15 @@ def standalone_html(html: str, data: list[dict]) -> str:
         path = CAT / item["thumb"]
         if path.exists():
             html = html.replace(item["thumb"], uri(path))
-    return html
+    return html.replace('<script src="vendor/model-viewer-umd.js"></script>', "").replace(
+        'const CAN_PREVIEW_3D = location.protocol !== "file:";', "const CAN_PREVIEW_3D = false;")
 
 
 def main():
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     convert_images(data)
     merged = merge_data(data)
-    missing_titles = [a["name"] for a in merged if a["name"] not in TITLES]
+    missing_titles = [a["name"] for a in merged if a["name"] not in TITLES and a["name"] not in UNITY_CARDS]
     if missing_titles:
         print("MISSING TITLES:", missing_titles)
     html = build_html(merged)

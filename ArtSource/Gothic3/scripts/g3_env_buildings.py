@@ -1009,43 +1009,104 @@ def _add_table(b: Builder, cx: float, cy: float, wood: int, dark: int,
 
 
 def _add_bed(b: Builder, cx: float, cy: float, wood: int, dark: int,
-             cloth: int, fur: int, rot: float = 0.0):
-    w, l = 1.15, 2.05
+             cloth: int, fur: int, straw: int, iron: int, rot: float = 0.0):
+    """Rustic Gothic-style plank bed with a straw sack and wool blankets."""
+    w, l = 1.18, 2.08
     ca, sa = math.cos(rot), math.sin(rot)
+
     def pt(lx, ly, lz):
         return (cx + lx * ca - ly * sa, cy + lx * sa + ly * ca, lz)
-    for i in range(4):
-        lx = -w * 0.5 + 0.14 + i * (w - 0.28) / 3
-        for ly in (-l * 0.5 + 0.12, l * 0.5 - 0.12):
-            p = pt(lx, ly, 0.18)
-            b.add_box(p, (0.10, 0.10, 0.36), rotation=(0, 0, rot),
-                      mat=dark, uv=1.2)
-    p = pt(0, 0, 0.34)
-    b.add_box(p, (w, l, 0.16), rotation=(0, 0, rot), mat=wood, uv=1.2)
-    p = pt(0, 0, 0.50)
-    b.add_box(p, (w - 0.10, l - 0.14, 0.18), rotation=(0, 0, rot),
-              mat=cloth, uv=1.3)
-    p = pt(0, l * 0.5 - 0.10, 0.80)
-    b.add_box(p, (w + 0.10, 0.12, 0.88), rotation=(0, 0, rot),
+
+    # corner posts: tall at the head (+Y), lower at the foot (-Y)
+    for lx in (-w * 0.5 + 0.07, w * 0.5 - 0.07):
+        p = pt(lx, l * 0.5 - 0.09, 0.58)
+        b.add_box(p, (0.09, 0.09, 1.16), rotation=(0, 0, rot),
+                  mat=dark, uv=1.2)
+        p = pt(lx, -l * 0.5 + 0.09, 0.42)
+        b.add_box(p, (0.09, 0.09, 0.84), rotation=(0, 0, rot),
+                  mat=dark, uv=1.2)
+    # long side rails and low stretchers
+    for lx in (-w * 0.5 + 0.07, w * 0.5 - 0.07):
+        p = pt(lx, 0, 0.40)
+        b.add_box(p, (0.08, l - 0.18, 0.12), rotation=(0, 0, rot),
+                  mat=dark, uv=1.2)
+        p = pt(lx, 0, 0.17)
+        b.add_box(p, (0.06, l - 0.20, 0.07), rotation=(0, 0, rot),
+                  mat=dark, uv=1.2)
+    # head and foot rails between the posts
+    p = pt(0, l * 0.5 - 0.09, 0.44)
+    b.add_box(p, (w - 0.14, 0.08, 0.10), rotation=(0, 0, rot),
               mat=dark, uv=1.2)
-    p = pt(0, l * 0.5 - 0.34, 0.66)
-    b.add_box(p, (w - 0.28, 0.42, 0.18), rotation=(0, 0, rot),
+    p = pt(0, -l * 0.5 + 0.09, 0.40)
+    b.add_box(p, (w - 0.14, 0.08, 0.09), rotation=(0, 0, rot),
+              mat=dark, uv=1.2)
+    # vertical headboard planks
+    for i in range(6):
+        lx = -w * 0.5 + 0.13 + i * (w - 0.26) / 5
+        p = pt(lx, l * 0.5 - 0.055, 0.76)
+        b.add_box(p, (0.13, 0.055, 0.60), rotation=(0, 0, rot),
+                  mat=wood, uv=1.3)
+    p = pt(0, l * 0.5 - 0.055, 1.06)
+    b.add_box(p, (w + 0.04, 0.10, 0.10), rotation=(0, 0, rot),
+              mat=dark, uv=1.2)
+    # shorter footboard planks
+    for i in range(5):
+        lx = -w * 0.5 + 0.14 + i * (w - 0.28) / 4
+        p = pt(lx, -l * 0.5 + 0.055, 0.60)
+        b.add_box(p, (0.14, 0.055, 0.34), rotation=(0, 0, rot),
+                  mat=wood, uv=1.3)
+    p = pt(0, -l * 0.5 + 0.055, 0.79)
+    b.add_box(p, (w + 0.02, 0.10, 0.08), rotation=(0, 0, rot),
+              mat=dark, uv=1.2)
+    # loose plank platform
+    for i in range(5):
+        ly = -l * 0.5 + 0.17 + i * (l - 0.34) / 4
+        p = pt(0, ly, 0.46)
+        b.add_box(p, (w - 0.18, 0.31, 0.055), rotation=(0, 0, rot),
+                  mat=wood, uv=1.3)
+    # straw sack mattress, slightly irregular
+    p = pt(0, 0.03, 0.58)
+    b.add_box(p, (w - 0.16, l - 0.28, 0.18), rotation=(0, 0, rot),
+              mat=straw, uv=1.5)
+    # linen sheet, folded back at the head
+    p = pt(0, 0.02, 0.675)
+    b.add_box(p, (w - 0.10, l - 0.32, 0.025), rotation=(0, 0, rot),
               mat=cloth, uv=1.3)
-    p = pt(0, -l * 0.10, 0.61)
-    b.add_box(p, (w - 0.14, l * 0.58, 0.10), rotation=(0, 0, rot),
+    p = pt(0, l * 0.5 - 0.44, 0.70)
+    b.add_box(p, (w - 0.10, 0.22, 0.045), rotation=(0, 0, rot),
+              mat=cloth, uv=1.3)
+    # heavy wool blanket over the lower half, with folds
+    p = pt(0, -l * 0.20, 0.70)
+    b.add_box(p, (w - 0.08, l * 0.50, 0.10), rotation=(0, 0, rot),
               mat=fur, uv=1.4)
     for i in range(3):
-        p = pt(-w * 0.28 + i * w * 0.28, -l * 0.18 + i * 0.06,
-               0.665 + i * 0.003)
-        b.add_box(p, (w * 0.26, 0.50, 0.05),
-                  rotation=(0, 0, rot + 0.04 * (i - 1)), mat=fur, uv=1.4)
+        p = pt(-w * 0.28 + i * w * 0.28, -l * 0.20 + i * 0.025,
+               0.755 + i * 0.004)
+        b.add_box(p, (w * 0.26, l * 0.44, 0.04),
+                  rotation=(0, 0, rot + 0.015 * (i - 1)), mat=fur, uv=1.4)
+    # soft canvas pillow at the head
+    p = pt(0, l * 0.5 - 0.33, 0.72)
+    b.add_sphere(p, 0.18, mat=cloth, subdiv=2,
+                 scale=(1.7, 1.0, 0.45), smooth=True)
+    # folded fur throw and a rolled blanket at the foot
+    p = pt(0, -l * 0.5 + 0.30, 0.77)
+    b.add_box(p, (w - 0.24, 0.44, 0.06), rotation=(0, 0, rot + 0.04),
+              mat=fur, uv=1.4)
+    b.add_tube([pt(-w * 0.34, -l * 0.5 + 0.20, 0.80),
+                pt(w * 0.34, -l * 0.5 + 0.20, 0.80)],
+               [0.075, 0.075], sides=8, mat=fur, cap=True,
+               uv_scale=1.0, noise_amt=0.02, seed=77)
+    # a few iron nails at the headboard
+    for lx in (-w * 0.5 + 0.07, w * 0.5 - 0.07):
+        p = pt(lx, l * 0.5 - 0.055, 0.99)
+        b.add_sphere(p, 0.018, mat=iron, subdiv=1, smooth=True)
 
 
 def build_interior_room(M: dict, seed: int = 1012) -> Builder:
     b = _b("G3_Build_Interior_Room_01",
            [M["stone"], M["wood_dark"], M["plaster"], M["wood_planks"],
             M["canvas"], M["window_dark"], M["iron"], M["ember"],
-            M["leather"], M["moss"]], smooth=False)
+            M["leather"], M["moss"], M["straw"], M["linen"]], smooth=False)
     W, D = 5.0, 4.2
     z0, z1 = 0.13, 2.85
     t = 0.22
@@ -1096,7 +1157,7 @@ def build_interior_room(M: dict, seed: int = 1012) -> Builder:
     # fireplace, table, bed
     _add_fireplace(b, -0.35, yb - t * 0.5, 1.0, 0, 5, 7)
     _add_table(b, 1.20, -0.15, 3, 1, cloth=4, scale=1.0)
-    _add_bed(b, -1.68, -1.12, 1, 1, 4, 8, rot=0.0)
+    _add_bed(b, -1.68, -1.12, 3, 1, 11, 8, 10, 6, rot=0.0)
     # rug
     b.add_box((0.95, 0.75, 0.143), (2.40, 1.55, 0.015), mat=4, uv=1.1)
     # ceiling beams
@@ -1174,8 +1235,9 @@ def build_table(M: dict, seed: int = 1015) -> Builder:
 
 def build_bed(M: dict, seed: int = 1016) -> Builder:
     b = _b("G3_Build_Bed_01",
-           [M["wood_dark"], M["canvas"], M["leather"]])
-    _add_bed(b, 0.0, 0.0, 0, 0, 1, 2, rot=0.0)
+           [M["wood_planks"], M["wood_dark"], M["linen"], M["leather"],
+            M["straw"], M["iron"]])
+    _add_bed(b, 0.0, 0.0, 0, 1, 2, 3, 4, 5, rot=0.0)
     return b
 
 

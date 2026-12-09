@@ -184,6 +184,8 @@ def setup_materials() -> dict[str, str]:
     M["oven_interior"] = "G3_ENV_OvenInterior"
     M["hay"] = "G3_ENV_Hay"
     M["wheat"] = "G3_ENV_Wheat"
+    M["straw"] = "G3_ENV_Straw"
+    M["linen"] = "G3_ENV_Linen"
     M["plaster"] = "G3_ENV_Plaster"
     M["cave_rock"] = "G3_ENV_CaveRock"
     M["cave_rock_dark"] = "G3_ENV_CaveRockDark"
@@ -243,6 +245,10 @@ def setup_materials() -> dict[str, str]:
     flat_mat("G3_ENV_Hay", (0.46, 0.35, 0.13), 1.0)
     textured_mat("G3_ENV_Wheat", "G3_Wheat.png", alpha=True,
                  tint=(0.95, 0.86, 0.58))
+    textured_mat("G3_ENV_Straw", "thatch_roof_angled_diff.jpg",
+                 "thatch_roof_angled_nor.jpg", "thatch_roof_angled_rough.jpg",
+                 tint=(0.58, 0.44, 0.23))
+    flat_mat("G3_ENV_Linen", (0.60, 0.55, 0.44), 0.92)
     flat_mat("G3_ENV_Plaster", (0.46, 0.39, 0.28), 0.92)
     textured_mat("G3_ENV_RoofShingles", "roof_planks_diff.jpg",
                  "roof_planks_nor.jpg", "roof_planks_rough.jpg",

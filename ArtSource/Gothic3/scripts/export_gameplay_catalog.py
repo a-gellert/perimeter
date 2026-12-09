@@ -54,7 +54,7 @@ def import_model(name, materials, glass):
     return model
 
 
-def main():
+def main(render_thumbnails=True):
     setup_materials()
     materials = {mat.name: mat for mat in bpy.data.materials}
     glass = bpy.data.materials.new("M_Taiga_WindowGlass")
@@ -73,11 +73,13 @@ def main():
         model.select_set(True)
         bpy.context.view_layer.objects.active = model
         bpy.ops.export_scene.gltf(filepath=str(output / (name + ".glb")), export_format="GLB",
-                                  use_selection=True, export_animations=False, export_cameras=False)
+                                  use_selection=True, export_animations=False, export_cameras=False,
+                                  export_image_format="WEBP", export_image_quality=70)
         entries.append((model, category, name))
 
-    runpy.run_path(str(HERE / "render_catalog_thumbs.py"), init_globals={"CATALOG_UNITY_ASSETS": entries})
+    if render_thumbnails:
+        runpy.run_path(str(HERE / "render_catalog_thumbs.py"), init_globals={"CATALOG_UNITY_ASSETS": entries})
 
 
 if __name__ == "__main__":
-    main()
+    main(render_thumbnails="--models-only" not in sys.argv)

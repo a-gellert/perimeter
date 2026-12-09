@@ -96,17 +96,20 @@
   {
     "name": "G3_Build_Bed_01",
     "category": "buildings",
-    "faces": 96,
-    "verts": 128,
+    "faces": 346,
+    "verts": 370,
     "dims": [
-      1.25,
-      2.05,
-      1.24
+      1.22,
+      2.07,
+      1.16
     ],
     "materials": [
+      "G3_Wood_Planks",
       "G3_Wood_Dark",
-      "G3_ENV_Canvas",
-      "G3_Leather_Rope"
+      "G3_ENV_Linen",
+      "G3_Leather_Rope",
+      "G3_ENV_Straw",
+      "G3_Iron_Rusty"
     ],
     "thumb": "thumbs/G3_Build_Bed_01.webp",
     "image": "thumbs/G3_Build_Bed_01.webp"
@@ -173,8 +176,8 @@
   {
     "name": "G3_Build_Interior_Room_01",
     "category": "buildings",
-    "faces": 856,
-    "verts": 1156,
+    "faces": 1106,
+    "verts": 1398,
     "dims": [
       5.9,
       4.43,
@@ -190,7 +193,9 @@
       "G3_Iron_Rusty",
       "G3_ENV_Ember",
       "G3_Leather_Rope",
-      "G3_ENV_Moss"
+      "G3_ENV_Moss",
+      "G3_ENV_Straw",
+      "G3_ENV_Linen"
     ],
     "thumb": "thumbs/G3_Build_Interior_Room_01.webp",
     "image": "thumbs/G3_Build_Interior_Room_01.webp"
@@ -774,6 +779,29 @@
     "image": "thumbs/G3_Cliff_Wall_01.webp"
   },
   {
+    "name": "G3_Gate_Gabled",
+    "category": "buildings",
+    "faces": 744,
+    "verts": 499,
+    "dims": [
+      5.23,
+      2.45,
+      5.53
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Stone",
+      "G3_Roof_Shingles",
+      "G3_Iron_Rusty",
+      "G3_Leather_Rope"
+    ],
+    "thumb": "thumbs/G3_Gate_Gabled.webp",
+    "image": "thumbs/G3_Gate_Gabled.webp",
+    "unity": true,
+    "face_unit": "triangles"
+  },
+  {
     "name": "G3_Plant_Fern_01",
     "category": "bushes",
     "faces": 16,
@@ -1188,28 +1216,6 @@
     "image": "thumbs/G3_Prop_OreVein_01.webp"
   },
   {
-    "name": "G3_Prop_Oven_01",
-    "category": "props",
-    "faces": 589,
-    "verts": 370,
-    "dims": [
-      1.99,
-      1.43,
-      1.93
-    ],
-    "materials": [
-      "G3_Stone",
-      "G3_Wood_Planks",
-      "G3_Wood_Dark",
-      "G3_Iron_Rusty",
-      "G3_ENV_Ember",
-      "G3_ENV_OvenInterior",
-      "G3_ENV_Moss"
-    ],
-    "thumb": "thumbs/G3_Prop_Oven_01.webp",
-    "image": "thumbs/G3_Prop_Oven_01.webp"
-  },
-  {
     "name": "G3_Prop_RuinPillar_01",
     "category": "props",
     "faces": 214,
@@ -1279,6 +1285,25 @@
     ],
     "thumb": "thumbs/G3_Prop_StoneWall_01.webp",
     "image": "thumbs/G3_Prop_StoneWall_01.webp"
+  },
+  {
+    "name": "G3_Prop_Stove_01",
+    "category": "props",
+    "faces": 630,
+    "verts": 854,
+    "dims": [
+      0.98,
+      0.88,
+      2.14
+    ],
+    "materials": [
+      "G3_ENV_IronDark",
+      "G3_Iron_Rusty",
+      "G3_ENV_Ember",
+      "G3_Stone"
+    ],
+    "thumb": "thumbs/G3_Prop_Stove_01.webp",
+    "image": "thumbs/G3_Prop_Stove_01.webp"
   },
   {
     "name": "G3_Prop_Stump_01",
@@ -1851,5 +1876,311 @@
     ],
     "thumb": "thumbs/G3_Weapon_TOZ_01.webp",
     "image": "thumbs/G3_Weapon_TOZ_01.webp"
+  },
+  {
+    "name": "Taiga_Arrow",
+    "category": "arrows",
+    "faces": 42,
+    "verts": 34,
+    "dims": [
+      0.03,
+      0.79,
+      0.03
+    ],
+    "materials": [
+      "G3_Wood_Planks",
+      "G3_ENV_IronDark",
+      "G3_ENV_FeatherLight"
+    ],
+    "thumb": "thumbs/Taiga_Arrow.webp",
+    "image": "thumbs/Taiga_Arrow.webp",
+    "unity": true,
+    "face_unit": "triangles"
+  },
+  {
+    "name": "Taiga_Bed",
+    "category": "buildings",
+    "faces": 192,
+    "verts": 128,
+    "dims": [
+      1.25,
+      2.05,
+      1.24
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_ENV_Canvas",
+      "G3_Leather_Rope"
+    ],
+    "thumb": "thumbs/Taiga_Bed.webp",
+    "image": "thumbs/Taiga_Bed.webp",
+    "unity": true,
+    "face_unit": "triangles"
+  },
+  {
+    "name": "Taiga_Bolt",
+    "category": "arrows",
+    "faces": 42,
+    "verts": 34,
+    "dims": [
+      0.04,
+      0.5,
+      0.04
+    ],
+    "materials": [
+      "G3_Wood_Planks",
+      "G3_ENV_IronDark",
+      "G3_ENV_FeatherLight"
+    ],
+    "thumb": "thumbs/Taiga_Bolt.webp",
+    "image": "thumbs/Taiga_Bolt.webp",
+    "unity": true,
+    "face_unit": "triangles"
+  },
+  {
+    "name": "Taiga_Cave",
+    "category": "caves",
+    "faces": 2790,
+    "verts": 1476,
+    "dims": [
+      8.86,
+      19.5,
+      6.96
+    ],
+    "materials": [
+      "G3_ENV_CaveRock",
+      "G3_ENV_CaveRockDark",
+      "G3_ENV_CaveDark",
+      "G3_ENV_Moss",
+      "G3_ENV_Rock"
+    ],
+    "thumb": "thumbs/Taiga_Cave.webp",
+    "image": "thumbs/Taiga_Cave.webp",
+    "unity": true,
+    "face_unit": "triangles"
+  },
+  {
+    "name": "Taiga_DoorLeaf",
+    "category": "buildings",
+    "faces": 160,
+    "verts": 112,
+    "dims": [
+      1.0,
+      0.14,
+      2.1
+    ],
+    "materials": [
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty"
+    ],
+    "thumb": "thumbs/Taiga_DoorLeaf.webp",
+    "image": "thumbs/Taiga_DoorLeaf.webp",
+    "unity": true,
+    "face_unit": "triangles"
+  },
+  {
+    "name": "Taiga_FieldAxe",
+    "category": "weapons",
+    "faces": 128,
+    "verts": 72,
+    "dims": [
+      0.33,
+      0.06,
+      0.71
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_ENV_IronDark",
+      "G3_Iron_Rusty",
+      "G3_Leather_Rope"
+    ],
+    "thumb": "thumbs/Taiga_FieldAxe.webp",
+    "image": "thumbs/Taiga_FieldAxe.webp",
+    "unity": true,
+    "face_unit": "triangles"
+  },
+  {
+    "name": "Taiga_HuntingBow",
+    "category": "weapons",
+    "faces": 336,
+    "verts": 192,
+    "dims": [
+      0.06,
+      0.15,
+      0.93
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Leather_Rope",
+      "G3_Iron_Rusty",
+      "G3_ENV_Canvas"
+    ],
+    "thumb": "thumbs/Taiga_HuntingBow.webp",
+    "image": "thumbs/Taiga_HuntingBow.webp",
+    "unity": true,
+    "face_unit": "triangles"
+  },
+  {
+    "name": "Taiga_HuntingRifle",
+    "category": "weapons",
+    "faces": 332,
+    "verts": 236,
+    "dims": [
+      0.12,
+      1.15,
+      0.21
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty",
+      "G3_ENV_IronDark",
+      "G3_Leather_Rope"
+    ],
+    "thumb": "thumbs/Taiga_HuntingRifle.webp",
+    "image": "thumbs/Taiga_HuntingRifle.webp",
+    "unity": true,
+    "face_unit": "triangles"
+  },
+  {
+    "name": "Taiga_Hut",
+    "category": "buildings",
+    "faces": 1508,
+    "verts": 1000,
+    "dims": [
+      5.77,
+      4.71,
+      6.42
+    ],
+    "materials": [
+      "G3_ENV_Plaster",
+      "G3_Wood_Dark",
+      "G3_Stone",
+      "G3_ENV_Moss",
+      "G3_Thatch",
+      "M_Taiga_WindowGlass",
+      "G3_Wood_Planks"
+    ],
+    "thumb": "thumbs/Taiga_Hut.webp",
+    "image": "thumbs/Taiga_Hut.webp",
+    "unity": true,
+    "face_unit": "triangles"
+  },
+  {
+    "name": "Taiga_Lodge",
+    "category": "buildings",
+    "faces": 2756,
+    "verts": 1832,
+    "dims": [
+      9.51,
+      6.15,
+      6.4
+    ],
+    "materials": [
+      "G3_ENV_Plaster",
+      "G3_Wood_Dark",
+      "G3_Stone",
+      "G3_ENV_Moss",
+      "G3_ENV_RoofShingles",
+      "M_Taiga_WindowGlass",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty"
+    ],
+    "thumb": "thumbs/Taiga_Lodge.webp",
+    "image": "thumbs/Taiga_Lodge.webp",
+    "unity": true,
+    "face_unit": "triangles"
+  },
+  {
+    "name": "Taiga_Mine",
+    "category": "caves",
+    "faces": 2502,
+    "verts": 1358,
+    "dims": [
+      9.45,
+      19.28,
+      8.09
+    ],
+    "materials": [
+      "G3_ENV_CaveRock",
+      "G3_ENV_CaveRockDark",
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty",
+      "G3_ENV_Rock",
+      "G3_ENV_Moss",
+      "G3_ENV_Crystal"
+    ],
+    "thumb": "thumbs/Taiga_Mine.webp",
+    "image": "thumbs/Taiga_Mine.webp",
+    "unity": true,
+    "face_unit": "triangles"
+  },
+  {
+    "name": "Taiga_ReelRod",
+    "category": "weapons",
+    "faces": 404,
+    "verts": 244,
+    "dims": [
+      0.16,
+      2.09,
+      0.46
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Leather_Rope",
+      "G3_Iron_Rusty",
+      "G3_ENV_Canvas",
+      "G3_ENV_Berry",
+      "G3_Wood_Planks"
+    ],
+    "thumb": "thumbs/Taiga_ReelRod.webp",
+    "image": "thumbs/Taiga_ReelRod.webp",
+    "unity": true,
+    "face_unit": "triangles"
+  },
+  {
+    "name": "Taiga_StockCrossbow",
+    "category": "weapons",
+    "faces": 380,
+    "verts": 228,
+    "dims": [
+      1.03,
+      1.01,
+      0.16
+    ],
+    "materials": [
+      "G3_Wood_Dark",
+      "G3_Wood_Planks",
+      "G3_Iron_Rusty",
+      "G3_Leather_Rope",
+      "G3_ENV_FeatherDark"
+    ],
+    "thumb": "thumbs/Taiga_StockCrossbow.webp",
+    "image": "thumbs/Taiga_StockCrossbow.webp",
+    "unity": true,
+    "face_unit": "triangles"
+  },
+  {
+    "name": "Taiga_Workshop",
+    "category": "buildings",
+    "faces": 628,
+    "verts": 420,
+    "dims": [
+      5.5,
+      4.52,
+      3.63
+    ],
+    "materials": [
+      "G3_Wood_Planks",
+      "G3_Wood_Dark",
+      "G3_Stone",
+      "G3_ENV_RoofShingles",
+      "M_Taiga_WindowGlass"
+    ],
+    "thumb": "thumbs/Taiga_Workshop.webp",
+    "image": "thumbs/Taiga_Workshop.webp",
+    "unity": true,
+    "face_unit": "triangles"
   }
 ]
